@@ -132,6 +132,89 @@
   </style>
 </head>
 <body id="top" class="bg-canvas text-on-surface font-body antialiased">
+
+  <!-- Entry Name Gate Modal -->
+  <div id="entry-modal" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/80 p-4">
+    <div class="w-full max-w-md bg-surface border-[1.5px] border-border-strong rounded-md p-6 md:p-7 shadow-[6px_6px_0px_#0038FF] flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-center gap-2">
+          <span class="w-7 h-7 bg-on-surface text-surface rounded-sm inline-flex items-center justify-center border-[1.5px] border-border-strong">
+            <span class="font-mono text-mono-sm font-bold">K_</span>
+          </span>
+          <span class="font-title text-title-md text-on-surface tracking-tight">Keystroke</span>
+        </div>
+        <button id="entry-cancel-btn" type="button" class="hidden font-label text-label-sm text-on-surface-muted hover:text-on-surface underline">
+          Cancel
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <h1 id="entry-modal-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+          Claim your handle
+        </h1>
+        <p class="font-body text-body-sm text-on-surface-muted">
+          No password or account needed. Your name and country flag appear on the live race bar and global leaderboard.
+        </p>
+      </div>
+
+      <form id="entry-form" class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="entry-name-input" class="font-label text-label-md text-on-surface">Display Name</label>
+          <input
+            id="entry-name-input"
+            type="text"
+            maxlength="16"
+            required
+            autocomplete="nickname"
+            placeholder="e.g. Annaelechukwu"
+            class="w-full bg-canvas text-on-surface font-mono text-body-md px-3.5 py-2.5 rounded border-[1.5px] border-border-strong focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+          />
+          <p id="entry-error-msg" class="hidden font-label text-label-sm text-error">
+            Please enter a name with at least 2 characters.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <label for="entry-country-select" class="font-label text-label-md text-on-surface">Your Location</label>
+            <span id="location-status-text" class="font-mono text-[11px] text-primary">Detecting location...</span>
+          </div>
+          <select
+            id="entry-country-select"
+            class="w-full bg-canvas text-on-surface font-mono text-mono-sm px-3 py-2.5 rounded border-[1.5px] border-border-strong focus:outline-none focus:border-primary"
+          >
+            <option value="NG">&#127475;&#127468; Nigeria</option>
+            <option value="US">&#127482;&#127480; United States</option>
+            <option value="GB">&#127468;&#127463; United Kingdom</option>
+            <option value="GH">&#127468;&#127469; Ghana</option>
+            <option value="KE">&#127472;&#127466; Kenya</option>
+            <option value="ZA">&#127487;&#127462; South Africa</option>
+            <option value="CA">&#127464;&#127462; Canada</option>
+            <option value="IN">&#127470;&#127475; India</option>
+            <option value="DE">&#127465;&#127466; Germany</option>
+            <option value="FR">&#127467;&#127479; France</option>
+            <option value="BR">&#127463;&#127479; Brazil</option>
+            <option value="JP">&#127471;&#127477; Japan</option>
+            <option value="KR">&#127472;&#127479; South Korea</option>
+            <option value="AU">&#127462;&#127482; Australia</option>
+            <option value="NL">&#127475;&#127473; Netherlands</option>
+            <option value="PH">&#127477;&#127469; Philippines</option>
+            <option value="GLOBAL">&#127757; Global</option>
+          </select>
+        </div>
+
+        <button
+          id="entry-submit-btn"
+          type="submit"
+          class="w-full inline-flex items-center justify-center gap-2 bg-primary text-on-primary border-[1.5px] border-border-strong rounded px-5 py-3 shadow-[4px_4px_0px_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_#0D0D0D] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform duration-state-change mt-1"
+        >
+          <span id="entry-submit-label" class="font-label text-label-lg">Enter Challenge</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <div class="min-h-screen flex flex-col bg-canvas">
 
     <!-- 1. Responsive Minimal Top Bar -->
@@ -146,22 +229,28 @@
             <span class="font-title text-title-md text-on-surface tracking-tight">Keystroke</span>
           </a>
 
-          <!-- Right Controls: Sound Toggle (with hover notice) + Daily Challenge -->
-          <div class="flex items-center gap-2 md:gap-2.5 shrink-0 md:order-3">
+          <!-- Right Controls: Player Badge + Sound Toggle + Daily Challenge -->
+          <div class="flex items-center gap-1.5 md:gap-2 shrink-0 md:order-3">
+            <button id="player-profile-btn" type="button" title="Change display name or country" class="h-8 md:h-9 inline-flex items-center gap-1.5 bg-canvas text-on-surface border-[1.5px] border-border-strong rounded px-2.5 hover:bg-surface active:translate-y-[1px] transition-colors max-w-[130px] sm:max-w-[170px]">
+              <span id="header-player-flag" class="text-[14px] leading-none shrink-0" aria-hidden="true">&#127757;</span>
+              <span id="header-player-name" class="font-mono text-mono-sm truncate">Player</span>
+            </button>
+
             <div class="relative group">
               <button id="sound-toggle-btn" type="button" aria-label="Toggle sound effects" aria-describedby="sound-tooltip" aria-pressed="true" class="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 bg-surface text-on-surface border-[1.5px] border-border-strong rounded hover:bg-canvas active:translate-y-[1px] transition-colors duration-state-change">
                 <span id="sound-icon" class="material-symbols-outlined text-[16px] md:text-[18px]" aria-hidden="true">volume_up</span>
               </button>
-              <div id="sound-tooltip" role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute right-[-96px] sm:right-0 top-full mt-2 w-60 bg-on-surface text-surface border-[1.5px] border-on-surface rounded px-3 py-2 shadow-[3px_3px_0px_#0038FF] z-50">
+              <div id="sound-tooltip" role="tooltip" class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute right-[-68px] sm:right-0 top-full mt-2 w-60 bg-on-surface text-surface border-[1.5px] border-on-surface rounded px-3 py-2 shadow-[3px_3px_0px_#0038FF] z-50">
                 <p class="font-label text-label-sm leading-snug">
                   Ensure your phone or laptop is not in silent mode so you can hear the typing audio.
                 </p>
               </div>
             </div>
 
-            <button id="daily-challenge-btn" type="button" class="h-8 md:h-9 inline-flex items-center justify-center gap-1 md:gap-1.5 bg-primary text-on-primary border-[1.5px] border-border-strong rounded-full px-3 md:px-4 hover:opacity-95 active:translate-y-[1px] transition-opacity duration-state-change">
+            <button id="daily-challenge-btn" type="button" class="h-8 md:h-9 inline-flex items-center justify-center gap-1 md:gap-1.5 bg-primary text-on-primary border-[1.5px] border-border-strong rounded-full px-2.5 sm:px-3.5 hover:opacity-95 active:translate-y-[1px] transition-opacity duration-state-change">
               <span class="material-symbols-outlined text-[14px] md:text-[16px]" aria-hidden="true">bolt</span>
-              <span class="font-label text-label-sm md:text-label-md">Daily Challenge</span>
+              <span class="font-label text-label-sm md:text-label-md hidden sm:inline">Daily Challenge</span>
+              <span class="font-label text-label-sm sm:hidden">Daily</span>
             </button>
           </div>
         </div>
@@ -216,7 +305,7 @@
           </div>
         </nav>
 
-        <!-- Sub-Selector A: Code Language Picker (shown when Code Snippets is active) -->
+        <!-- Sub-Selector A: Code Language Picker -->
         <div id="code-lang-bar" class="hidden items-center justify-center">
           <div role="group" aria-label="Choose programming language" class="inline-flex items-center bg-surface border-[1.5px] border-border-strong rounded overflow-hidden divide-x-[1.5px] divide-border-strong">
             <button type="button" data-lang="html" aria-pressed="false" class="lang-btn px-3 py-1 font-mono text-mono-sm text-on-surface-muted hover:text-on-surface transition-colors">HTML</button>
@@ -245,7 +334,7 @@
             <span class="font-label text-label-sm uppercase tracking-wider">Private Room Invite</span>
           </div>
           <h2 id="join-room-title" class="font-headline text-headline-md text-on-surface">Ready to join this match?</h2>
-          <p id="join-room-subtitle" class="font-body text-body-sm text-on-surface-muted">No sign-up needed. Click Join Room to start the countdown on this exact passage.</p>
+          <p id="join-room-subtitle" class="font-body text-body-sm text-on-surface-muted">Click Join Room to start the countdown on this exact passage.</p>
         </div>
         <button id="join-room-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary border-[1.5px] border-border-strong rounded px-5 py-2.5 shadow-[3px_3px_0px_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform shrink-0">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
@@ -253,7 +342,7 @@
         </button>
       </section>
 
-      <!-- Private Room Host Banner (shown when creating/hosting a Private Room) -->
+      <!-- Private Room Host Banner -->
       <div id="private-room-banner" class="hidden bg-surface border-[1.5px] border-primary rounded-md px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-2">
           <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">group</span>
@@ -281,8 +370,8 @@
         </div>
 
         <div id="progress-rows" class="grid grid-cols-1 gap-1.5 md:gap-2.5">
-          <!-- Player 1: You -->
-          <div class="grid grid-cols-[96px_1fr_62px] md:grid-cols-[124px_1fr_76px] items-center gap-2 md:gap-3">
+          <!-- Player 1: Current User -->
+          <div class="grid grid-cols-[104px_1fr_62px] md:grid-cols-[140px_1fr_76px] items-center gap-2 md:gap-3">
             <span id="you-label" class="font-mono text-mono-sm text-primary font-bold truncate">&#127757; You</span>
             <div id="you-track" class="h-2.5 md:h-3.5 bg-canvas border-[1.5px] border-border-strong rounded-none p-0 flex items-center transition-colors duration-state-change">
               <div id="you-bar" class="h-full pixel-bar-you transition-[width] duration-state-change" style="width: 0%;"></div>
@@ -365,35 +454,16 @@
             </button>
           </div>
 
-          <!-- Save Score to Leaderboard (with Country Flag picker) -->
-          <form id="save-score-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <label for="player-flag-select" class="sr-only">Choose your country flag</label>
-            <select id="player-flag-select" class="bg-surface text-on-surface font-mono text-mono-sm px-2.5 py-2 rounded border-[1.5px] border-border-strong focus:outline-none focus:border-primary shrink-0">
-              <option value="&#127475;&#127468;">&#127475;&#127468; NG</option>
-              <option value="&#127468;&#127469;">&#127468;&#127469; GH</option>
-              <option value="&#127472;&#127466;">&#127472;&#127466; KE</option>
-              <option value="&#127487;&#127462;">&#127487;&#127462; ZA</option>
-              <option value="&#127482;&#127480;">&#127482;&#127480; US</option>
-              <option value="&#127468;&#127463;">&#127468;&#127463; GB</option>
-              <option value="&#127464;&#127462;">&#127464;&#127462; CA</option>
-              <option value="&#127470;&#127475;">&#127470;&#127475; IN</option>
-              <option value="&#127465;&#127466;">&#127465;&#127466; DE</option>
-              <option value="&#127467;&#127479;">&#127467;&#127479; FR</option>
-              <option value="&#127463;&#127479;">&#127463;&#127479; BR</option>
-              <option value="&#127471;&#127477;">&#127471;&#127477; JP</option>
-              <option value="&#127472;&#127479;">&#127472;&#127479; KR</option>
-              <option value="&#127462;&#127482;">&#127462;&#127482; AU</option>
-              <option value="&#127475;&#127473;">&#127475;&#127473; NL</option>
-              <option value="&#127477;&#127469;">&#127477;&#127469; PH</option>
-              <option value="&#127757;">&#127757; Global</option>
-            </select>
-            <label for="player-name-input" class="sr-only">Enter nickname for leaderboard</label>
-            <input id="player-name-input" type="text" maxlength="16" placeholder="Nickname for leaderboard (e.g. FastHands)" class="flex-1 bg-surface text-on-surface font-mono text-mono-sm px-3 py-2 rounded border-[1.5px] border-border-strong focus:outline-none focus:border-primary" />
-            <button type="submit" id="save-score-btn" class="inline-flex items-center justify-center gap-1.5 bg-on-surface text-surface border-[1.5px] border-border-strong rounded px-4 py-2 font-label text-label-md hover:bg-primary transition-colors shrink-0">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">leaderboard</span>
-              <span>Post Score</span>
+          <!-- Auto-Posted Leaderboard Confirmation -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <div class="inline-flex items-center gap-1.5 text-on-success-container bg-success-container border border-success rounded px-2.5 py-1">
+              <span class="material-symbols-outlined text-[15px] text-success" aria-hidden="true">check_circle</span>
+              <span id="posted-score-msg" class="font-label text-label-sm">Score posted to leaderboard</span>
+            </div>
+            <button id="edit-profile-inline-btn" type="button" class="font-label text-label-sm text-on-surface-muted hover:text-primary underline">
+              Edit name or flag
             </button>
-          </form>
+          </div>
         </div>
 
         <!-- Typing Input Bar + New Round CTA -->
@@ -424,7 +494,7 @@
       <div class="flex flex-wrap items-center justify-center gap-x-4 md:gap-x-6 gap-y-2 py-1">
         <div class="inline-flex items-center gap-1.5 md:gap-2 text-on-surface-muted">
           <span class="material-symbols-outlined text-[14px] md:text-[16px] text-primary" aria-hidden="true">bolt</span>
-          <span class="font-label text-label-sm md:font-body md:text-body-sm">No sign-up required</span>
+          <span class="font-label text-label-sm md:font-body md:text-body-sm">No account required</span>
         </div>
         <div class="inline-flex items-center gap-1.5 md:gap-2 text-on-surface-muted">
           <span class="material-symbols-outlined text-[14px] md:text-[16px] text-primary" aria-hidden="true">public</span>
@@ -527,6 +597,9 @@
 
   <script>
     (function () {
+      const PROFILE_KEY = 'keystroke_player_profile_v1';
+      const LEADERBOARD_KEY = 'keystroke_leaderboard_v2';
+
       const PASSAGES = {
         everyday: [
           "Good design is invisible until you type at full speed across a quiet morning desk where every single keystroke lands with crisp mechanical precision.",
@@ -578,9 +651,39 @@
         python: 'Python'
       };
 
+      const TIMEZONE_TO_COUNTRY = {
+        'Africa/Lagos': 'NG',
+        'Africa/Accra': 'GH',
+        'Africa/Nairobi': 'KE',
+        'Africa/Johannesburg': 'ZA',
+        'Africa/Cairo': 'EG',
+        'America/New_York': 'US',
+        'America/Chicago': 'US',
+        'America/Denver': 'US',
+        'America/Los_Angeles': 'US',
+        'America/Phoenix': 'US',
+        'America/Toronto': 'CA',
+        'America/Vancouver': 'CA',
+        'America/Sao_Paulo': 'BR',
+        'America/Mexico_City': 'MX',
+        'Europe/London': 'GB',
+        'Europe/Berlin': 'DE',
+        'Europe/Paris': 'FR',
+        'Europe/Amsterdam': 'NL',
+        'Europe/Madrid': 'ES',
+        'Europe/Rome': 'IT',
+        'Asia/Kolkata': 'IN',
+        'Asia/Tokyo': 'JP',
+        'Asia/Seoul': 'KR',
+        'Asia/Manila': 'PH',
+        'Asia/Singapore': 'SG',
+        'Australia/Sydney': 'AU',
+        'Australia/Melbourne': 'AU'
+      };
+
       const OPPONENT_ROSTER = [
         { flag: '\u{1F1EC}\u{1F1ED}', name: 'Kofi_Dev', baseWpm: 78 },
-        { flag: '\u{1F1EC}\u{1F1E7}', name: 'Guest_402', baseWpm: 64 },
+        { flag: '\u{1F1EC}\u{1F1E7}', name: 'Liam_UK', baseWpm: 64 },
         { flag: '\u{1F1FA}\u{1F1F8}', name: 'Mira99', baseWpm: 56 },
         { flag: '\u{1F1F3}\u{1F1EC}', name: 'Tunde_JS', baseWpm: 72 },
         { flag: '\u{1F1EF}\u{1F1F5}', name: 'Sora_Type', baseWpm: 84 },
@@ -594,10 +697,22 @@
         { flag: '\u{1F1EF}\u{1F1F5}', name: 'Sora_Type', wpm: 104, acc: 98, mode: 'Code (Python)' },
         { flag: '\u{1F1E7}\u{1F1F7}', name: 'Elena_V', wpm: 96, acc: 99, mode: 'Everyday Text' },
         { flag: '\u{1F1F3}\u{1F1EC}', name: 'Tunde_JS', wpm: 91, acc: 98, mode: 'Code (TypeScript)' },
-        { flag: '\u{1F1EC}\u{1F1E7}', name: 'Guest_402', wpm: 88, acc: 97, mode: '30s Timed' }
+        { flag: '\u{1F1EC}\u{1F1E7}', name: 'Liam_UK', wpm: 88, acc: 97, mode: '30s Timed' }
       ];
 
       // DOM elements
+      const entryModal = document.getElementById('entry-modal');
+      const entryForm = document.getElementById('entry-form');
+      const entryNameInput = document.getElementById('entry-name-input');
+      const entryCountrySelect = document.getElementById('entry-country-select');
+      const entryErrorMsg = document.getElementById('entry-error-msg');
+      const entryCancelBtn = document.getElementById('entry-cancel-btn');
+      const entrySubmitLabel = document.getElementById('entry-submit-label');
+      const locationStatusText = document.getElementById('location-status-text');
+      const playerProfileBtn = document.getElementById('player-profile-btn');
+      const headerPlayerFlag = document.getElementById('header-player-flag');
+      const headerPlayerName = document.getElementById('header-player-name');
+
       const input = document.getElementById('typing-input');
       const passageEl = document.getElementById('passage-display');
       const heroWpm = document.getElementById('hero-wpm');
@@ -621,7 +736,6 @@
       const joinRoomBtn = document.getElementById('join-room-btn');
       const joinRoomBtnLabel = document.getElementById('join-room-btn-label');
       const privateBanner = document.getElementById('private-room-banner');
-      const privateBannerText = document.getElementById('private-room-text');
       const roundContextPill = document.getElementById('round-context-pill');
       const roundContextText = document.getElementById('round-context-text');
       const resultsPanel = document.getElementById('results-panel');
@@ -632,17 +746,24 @@
       const resultFixed = document.getElementById('result-fixed');
       const weakKeysRow = document.getElementById('weak-keys-row');
       const weakKeysBadges = document.getElementById('weak-keys-badges');
+      const postedScoreMsg = document.getElementById('posted-score-msg');
+      const editProfileInlineBtn = document.getElementById('edit-profile-inline-btn');
       const leaderboardBody = document.getElementById('leaderboard-body');
-      const saveScoreForm = document.getElementById('save-score-form');
-      const playerFlagSelect = document.getElementById('player-flag-select');
-      const playerNameInput = document.getElementById('player-name-input');
-      const saveScoreBtn = document.getElementById('save-score-btn');
 
-      // State
-      let activeMode = 'global'; // 'global' | 'solo' | 'private'
-      let activeCategory = 'everyday'; // 'everyday' | 'code' | 'numbers' | 'timed' | 'daily' | 'weak'
+      // Player profile state
+      let playerProfile = {
+        name: '',
+        countryCode: 'GLOBAL',
+        flag: '\u{1F30D}',
+        countryName: 'Global'
+      };
+      let isModalOpen = false;
+
+      // Game state
+      let activeMode = 'global';
+      let activeCategory = 'everyday';
       let activeCodeLang = 'javascript';
-      let activeDurationSec = 30; // 30 | 60 | 90 | 120
+      let activeDurationSec = 30;
       let currentPassageIndex = 0;
       let currentWords = [];
       let wordIndex = 0;
@@ -672,7 +793,7 @@
       let opponents = [];
       let roomChallenger = null;
 
-      // Custom fahhh.mp3 error sound (place fahhh.mp3 in the same folder as index.html)
+      // Custom fahhh.mp3 error sound
       const fahhhAudio = new Audio('fahhh.mp3');
       fahhhAudio.preload = 'auto';
 
@@ -684,6 +805,154 @@
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
       }
+
+      function countryCodeToFlag(code) {
+        if (!code || code === 'GLOBAL' || code.length !== 2) return '\u{1F30D}';
+        const upper = code.toUpperCase();
+        return String.fromCodePoint(...[...upper].map(c => 127397 + c.charCodeAt(0)));
+      }
+
+      function getCountryDisplayName(code) {
+        if (!code || code === 'GLOBAL') return 'Global';
+        try {
+          const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+          return regionNames.of(code.toUpperCase()) || code.toUpperCase();
+        } catch (e) {
+          return code.toUpperCase();
+        }
+      }
+
+      function ensureCountryOption(code) {
+        if (!code) return;
+        const upper = code.toUpperCase();
+        const existing = Array.from(entryCountrySelect.options).find(opt => opt.value === upper);
+        if (!existing && upper.length === 2) {
+          const flag = countryCodeToFlag(upper);
+          const label = getCountryDisplayName(upper);
+          const opt = document.createElement('option');
+          opt.value = upper;
+          opt.textContent = `${flag} ${label}`;
+          entryCountrySelect.insertBefore(opt, entryCountrySelect.firstChild);
+        }
+        entryCountrySelect.value = upper;
+      }
+
+      async function detectUserCountry() {
+        // Immediate timezone guess while IP lookup runs
+        let tzCode = '';
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (tz && TIMEZONE_TO_COUNTRY[tz]) {
+            tzCode = TIMEZONE_TO_COUNTRY[tz];
+            ensureCountryOption(tzCode);
+            locationStatusText.textContent = `Detected: ${getCountryDisplayName(tzCode)}`;
+          }
+        } catch (e) {}
+
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 3000);
+          const res = await fetch('https://api.country.is/', { signal: controller.signal });
+          clearTimeout(timeoutId);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.country && data.country.length === 2) {
+              const code = data.country.toUpperCase();
+              ensureCountryOption(code);
+              const name = getCountryDisplayName(code);
+              locationStatusText.textContent = `Detected: ${name}`;
+              return { code, flag: countryCodeToFlag(code), name };
+            }
+          }
+        } catch (e) {}
+
+        if (tzCode) {
+          return { code: tzCode, flag: countryCodeToFlag(tzCode), name: getCountryDisplayName(tzCode) };
+        }
+        locationStatusText.textContent = 'Select your country';
+        return { code: 'GLOBAL', flag: '\u{1F30D}', name: 'Global' };
+      }
+
+      function loadSavedProfile() {
+        try {
+          const raw = localStorage.getItem(PROFILE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.name && parsed.name.trim().length >= 2) {
+            return parsed;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function saveProfile(profile) {
+        playerProfile = profile;
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+        } catch (e) {}
+        applyProfileToUI();
+      }
+
+      function applyProfileToUI() {
+        const displayName = playerProfile.name || 'You';
+        const flag = playerProfile.flag || '\u{1F30D}';
+        headerPlayerFlag.textContent = flag;
+        headerPlayerName.textContent = displayName;
+        youLabel.textContent = `${flag} ${displayName}`;
+      }
+
+      function openEntryModal(isEditing = false) {
+        isModalOpen = true;
+        entryErrorMsg.classList.add('hidden');
+        entryNameInput.value = playerProfile.name || '';
+        if (playerProfile.countryCode && playerProfile.countryCode !== 'GLOBAL') {
+          ensureCountryOption(playerProfile.countryCode);
+        }
+        if (isEditing && playerProfile.name) {
+          entryCancelBtn.classList.remove('hidden');
+          entrySubmitLabel.textContent = 'Save & Continue';
+        } else {
+          entryCancelBtn.classList.add('hidden');
+          entrySubmitLabel.textContent = 'Enter Challenge';
+        }
+        entryModal.classList.remove('hidden');
+        entryModal.classList.add('flex');
+        input.disabled = true;
+        setTimeout(() => entryNameInput.focus(), 40);
+      }
+
+      function closeEntryModal() {
+        isModalOpen = false;
+        entryModal.classList.add('hidden');
+        entryModal.classList.remove('flex');
+        if (!finished && !awaitingRoomJoin) {
+          input.disabled = false;
+          input.focus();
+        }
+      }
+
+      entryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cleanedName = entryNameInput.value.trim().slice(0, 16);
+        if (cleanedName.length < 2) {
+          entryErrorMsg.classList.remove('hidden');
+          entryNameInput.focus();
+          return;
+        }
+        entryErrorMsg.classList.add('hidden');
+        const code = entryCountrySelect.value || 'GLOBAL';
+        const flag = countryCodeToFlag(code);
+        const countryName = getCountryDisplayName(code);
+        saveProfile({ name: cleanedName, countryCode: code, flag, countryName });
+        closeEntryModal();
+      });
+
+      entryCancelBtn.addEventListener('click', () => {
+        if (playerProfile.name) closeEntryModal();
+      });
+
+      playerProfileBtn.addEventListener('click', () => openEntryModal(true));
+      editProfileInlineBtn.addEventListener('click', () => openEntryModal(true));
 
       function getCurrentModeLabel() {
         if (activeCategory === 'code') return `Code (${LANG_LABELS[activeCodeLang] || 'JS'})`;
@@ -808,11 +1077,6 @@
         return picked.join(' ');
       }
 
-      function updateYouLabel() {
-        const flag = playerFlagSelect ? playerFlagSelect.value : '\u{1F30D}';
-        youLabel.textContent = `${flag} You`;
-      }
-
       function setupOpponents() {
         opponents = [];
         if (activeMode === 'solo') {
@@ -852,7 +1116,7 @@
         }
 
         opponentRowsEl.innerHTML = opponents.map((opp, idx) => `
-          <div class="grid grid-cols-[96px_1fr_62px] md:grid-cols-[124px_1fr_76px] items-center gap-2 md:gap-3">
+          <div class="grid grid-cols-[104px_1fr_62px] md:grid-cols-[140px_1fr_76px] items-center gap-2 md:gap-3">
             <span class="font-mono text-mono-sm text-on-surface truncate">${escapeHtml(opp.flag)} ${escapeHtml(opp.name)}</span>
             <div class="h-2 md:h-3 bg-canvas border border-border-subtle rounded-none p-0 flex items-center">
               <div id="opp-bar-${idx}" class="h-full pixel-bar-opp transition-[width] duration-state-change" style="width: 0%;"></div>
@@ -1007,10 +1271,33 @@
       }
 
       function startRoundIfNeeded() {
-        if (started || finished || awaitingRoomJoin) return;
+        if (started || finished || awaitingRoomJoin || isModalOpen) return;
         started = true;
         startTime = Date.now();
         timerInterval = setInterval(updateLiveStats, 150);
+      }
+
+      function autoPostScore(wpm, acc) {
+        if (wpm <= 0) {
+          postedScoreMsg.textContent = 'Finish a full run to post your WPM to the leaderboard';
+          return;
+        }
+        const name = playerProfile.name || 'Player';
+        const flag = playerProfile.flag || '\u{1F30D}';
+        try {
+          const saved = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '[]');
+          saved.push({
+            flag,
+            name,
+            wpm,
+            acc,
+            mode: getCurrentModeLabel(),
+            isYou: true
+          });
+          localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(saved.slice(-25)));
+        } catch (err) {}
+        renderLeaderboard();
+        postedScoreMsg.textContent = `Posted to leaderboard as ${flag} ${name}`;
       }
 
       function finishRound() {
@@ -1068,8 +1355,7 @@
           weakKeysRow.classList.remove('flex');
         }
 
-        saveScoreBtn.disabled = false;
-        saveScoreBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">leaderboard</span><span>Post Score</span>';
+        autoPostScore(finalWpm, finalAcc);
         resultsPanel.classList.remove('hidden');
         renderPassage();
       }
@@ -1173,7 +1459,6 @@
 
           if (cat === 'timed') {
             timeLimitSec = activeDurationSec;
-            // Preload extra text for 90s and 120s runs so typists never run out
             if (activeDurationSec >= 90) {
               const nextP = PASSAGES.timed[(currentPassageIndex + 1) % PASSAGES.timed.length];
               passageText = `${passageText} ${nextP}`;
@@ -1198,7 +1483,7 @@
         fixedWordsCount = 0;
         mistypedKeys = {};
 
-        input.disabled = awaitingRoomJoin;
+        input.disabled = awaitingRoomJoin || isModalOpen;
         input.value = '';
         input.placeholder = awaitingRoomJoin
           ? 'Click "Join Room" above to start the race...'
@@ -1216,12 +1501,12 @@
 
         setupOpponents();
         renderPassage();
-        if (!options.skipFocus && !awaitingRoomJoin) input.focus();
+        if (!options.skipFocus && !awaitingRoomJoin && !isModalOpen) input.focus();
       }
 
       // Typing input handler
       input.addEventListener('input', () => {
-        if (finished || awaitingRoomJoin) return;
+        if (finished || awaitingRoomJoin || isModalOpen) return;
         const val = input.value;
         const targetWord = currentWords[wordIndex];
         if (!targetWord) return;
@@ -1314,7 +1599,7 @@
       });
 
       passageEl.addEventListener('click', () => {
-        if (!finished && !awaitingRoomJoin) input.focus();
+        if (!finished && !awaitingRoomJoin && !isModalOpen) input.focus();
       });
 
       // Join Room button with 3-2-1 countdown
@@ -1419,7 +1704,7 @@
         });
       });
 
-      // Joined Timed Duration buttons (30s | 60s | 90s | 120s)
+      // Joined Timed Duration buttons
       document.querySelectorAll('.duration-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           setActiveDurationUI(Number(btn.dataset.duration));
@@ -1478,9 +1763,8 @@
         if (activeCategory === 'code') url.searchParams.set('lang', activeCodeLang);
         if (activeCategory === 'timed') url.searchParams.set('dur', String(activeDurationSec));
         url.searchParams.set('p', String(currentPassageIndex));
-        url.searchParams.set('flag', playerFlagSelect.value);
-        const nick = (playerNameInput.value || 'Friend').trim().slice(0, 14);
-        url.searchParams.set('host', nick);
+        url.searchParams.set('flag', playerProfile.flag || '\u{1F30D}');
+        url.searchParams.set('host', (playerProfile.name || 'Friend').slice(0, 16));
         if (lastFinalWpm > 0) {
           url.searchParams.set('wpm', String(lastFinalWpm));
         }
@@ -1507,13 +1791,10 @@
         copyRoomLink(document.getElementById('copy-room-inline-label'), 'Copy Room Link');
       });
 
-      // Sync player flag selection
-      playerFlagSelect.addEventListener('change', updateYouLabel);
-
-      // Leaderboard (localStorage merged with global defaults)
+      // Leaderboard
       function loadLeaderboard() {
         try {
-          const saved = JSON.parse(localStorage.getItem('keystroke_leaderboard_v2') || '[]');
+          const saved = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '[]');
           const combined = [...DEFAULT_LEADERS, ...saved];
           combined.sort((a, b) => b.wpm - a.wpm || b.acc - a.acc);
           return combined.slice(0, 6);
@@ -1541,33 +1822,22 @@
         }).join('');
       }
 
-      saveScoreForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = (playerNameInput.value || 'Guest').trim().slice(0, 16);
-        const flag = playerFlagSelect.value || '\u{1F30D}';
-        try {
-          const saved = JSON.parse(localStorage.getItem('keystroke_leaderboard_v2') || '[]');
-          saved.push({
-            flag,
-            name,
-            wpm: lastFinalWpm,
-            acc: lastFinalAcc,
-            mode: getCurrentModeLabel(),
-            isYou: true
-          });
-          localStorage.setItem('keystroke_leaderboard_v2', JSON.stringify(saved.slice(-20)));
-        } catch (err) {}
-        renderLeaderboard();
-        saveScoreBtn.disabled = true;
-        saveScoreBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span><span>Posted!</span>';
-      });
-
       // Boot
       function init() {
-        updateYouLabel();
         renderLeaderboard();
-        const params = new URLSearchParams(window.location.search);
 
+        const saved = loadSavedProfile();
+        if (saved) {
+          playerProfile = saved;
+          applyProfileToUI();
+          ensureCountryOption(saved.countryCode);
+          locationStatusText.textContent = `Current: ${saved.countryName || getCountryDisplayName(saved.countryCode)}`;
+        } else {
+          openEntryModal(false);
+          detectUserCountry();
+        }
+
+        const params = new URLSearchParams(window.location.search);
         if (params.get('room') === '1') {
           const cat = params.get('cat') || 'everyday';
           const lang = params.get('lang') || 'javascript';
@@ -1590,7 +1860,7 @@
           } else {
             roomChallenger = { flag: hostFlag, name: host, wpm: 65 };
             joinRoomTitle.textContent = `${hostFlag} ${host} shared a Private Room`;
-            joinRoomSubtitle.textContent = `Mode: ${getCurrentModeLabel()}. No sign-up needed. Click Join Room to start immediately.`;
+            joinRoomSubtitle.textContent = `Mode: ${getCurrentModeLabel()}. Click Join Room to start immediately.`;
           }
 
           setActiveMode('private', true);

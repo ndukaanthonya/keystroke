@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keystroke — Global Typing Practice &amp; Competition</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0038FF',
+            'on-primary': '#FFFFFF',
+            'canvas': '#F9FAFB',
+            'surface': '#FFFFFF',
+            'on-surface': '#0D0D0D',
+            'on-surface-muted': '#6B7280',
+            'surface-dark': '#0D0D0D',
+            'on-surface-dark': '#FFFFFF',
+            'on-surface-dark-muted': '#9CA3AF',
+            'border-strong': '#0D0D0D',
+            'border-subtle': '#E5E7EB',
+            'opponent-track': '#E5E7EB',
+            'opponent-bar': '#374151',
+            'success': '#16A34A',
+            'on-success': '#0D0D0D',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'error': '#DC2626',
+            'on-error': '#FFFFFF',
+            'error-container': '#FEE2E2',
+            'on-error-container': '#991B1B',
+          },
+          borderRadius: {
+            'none': '0px',
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Playfair Display"', 'serif'],
+            'headline': ['"Playfair Display"', 'serif'],
+            'typing': ['"JetBrains Mono"', 'monospace'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'typing-desktop': ['24px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+            'typing-mobile': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+            'mono-stat': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '100ms',
+            'surface-enter': '200ms',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 1;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pixel-bar-you {
+      background-image: repeating-linear-gradient(90deg, #0038FF 0px, #0038FF 6px, transparent 6px, transparent 8px);
+    }
+    .pixel-bar-you-green {
+      background-image: repeating-linear-gradient(90deg, #16A34A 0px, #16A34A 6px, transparent 6px, transparent 8px);
+    }
+    .pixel-bar-opp {
+      background-image: repeating-linear-gradient(90deg, #374151 0px, #374151 6px, transparent 6px, transparent 8px);
+    }
+    @media (min-width: 768px) {
+      .pixel-bar-you {
+        background-image: repeating-linear-gradient(90deg, #0038FF 0px, #0038FF 8px, transparent 8px, transparent 10px);
+      }
+      .pixel-bar-you-green {
+        background-image: repeating-linear-gradient(90deg, #16A34A 0px, #16A34A 8px, transparent 8px, transparent 10px);
+      }
+      .pixel-bar-opp {
+        background-image: repeating-linear-gradient(90deg, #374151 0px, #374151 8px, transparent 8px, transparent 10px);
+      }
+    }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      animation: blinkCursor 1s infinite;
+    }
+    @keyframes greenShine {
+      0% { background-color: #16A34A; color: #FFFFFF; }
+      100% { background-color: #DCFCE7; color: #14532D; }
+    }
+    .corrected-shine {
+      animation: greenShine 450ms ease-out forwards;
+    }
+  </style>
+</head>
+<body id="top" class="bg-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-canvas">
+
+    <!-- 1. Responsive Minimal Top Bar -->
+    <header class="w-full bg-surface border-b-[1.5px] border-border-strong sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-4 md:px-6 py-2.5 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-4">
+        <!-- Row 1 on mobile / Left + Right on desktop -->
+        <div class="flex items-center justify-between gap-2 md:contents">
+          <!-- Brand -->
+          <a href="#top" class="inline-flex items-center gap-2 md:gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm md:order-1">
+            <span class="w-7 h-7 md:w-8 md:h-8 bg-on-surface text-surface rounded-sm inline-flex items-center justify-center border-[1.5px] border-border-strong">
+              <span class="font-mono text-mono-sm font-bold">K_</span>
+            </span>
+            <span class="font-title text-title-md text-on-surface tracking-tight">Keystroke</span>
+          </a>
+
+          <!-- Right Controls: Sound Toggle + Daily Challenge -->
+          <div class="flex items-center gap-2 md:gap-2.5 shrink-0 md:order-3">
+            <button id="sound-toggle-btn" type="button" aria-label="Toggle sound effects" aria-pressed="true" class="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 bg-surface text-on-surface border-[1.5px] border-border-strong rounded hover:bg-canvas active:translate-y-[1px] transition-colors duration-state-change">
+              <span id="sound-icon" class="material-symbols-outlined text-[16px] md:text-[18px]" aria-hidden="true">volume_up</span>
+            </button>
+
+            <button id="daily-challenge-btn" type="button" class="h-8 md:h-9 inline-flex items-center justify-center gap-1 md:gap-1.5 bg-primary text-on-primary border-[1.5px] border-border-strong rounded-full px-3 md:px-4 hover:opacity-95 active:translate-y-[1px] transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[14px] md:text-[16px]" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-sm md:text-label-md">Daily Challenge</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Switch Tabs (Row 2 on mobile / Center on desktop) -->
+        <div class="w-full md:w-auto md:order-2">
+          <div role="tablist" aria-label="Competition mode" class="grid grid-cols-3 md:inline-flex items-center bg-canvas border-[1.5px] border-border-strong rounded p-0.5 md:p-1 gap-0.5 md:gap-1 w-full md:w-auto">
+            <button role="tab" id="tab-global" aria-selected="true" tabindex="0" data-mode="global" class="mode-tab py-1.5 md:px-3.5 rounded-sm bg-on-surface text-surface text-center transition-colors duration-state-change">
+              <span class="font-label text-label-sm md:text-label-md">Global Match</span>
+            </button>
+            <button role="tab" id="tab-solo" aria-selected="false" tabindex="-1" data-mode="solo" class="mode-tab py-1.5 md:px-3.5 rounded-sm text-on-surface-muted hover:text-on-surface text-center transition-colors duration-state-change">
+              <span class="font-label text-label-sm md:text-label-md">Solo Practice</span>
+            </button>
+            <button role="tab" id="tab-private" aria-selected="false" tabindex="-1" data-mode="private" class="mode-tab py-1.5 md:px-3.5 rounded-sm text-on-surface-muted hover:text-on-surface text-center transition-colors duration-state-change">
+              <span class="font-label text-label-sm md:text-label-md">Private Room</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 md:px-6 pt-4 md:pt-8 pb-8 md:pb-12 flex flex-col gap-4 md:gap-6">
+
+      <!-- 2. Skill & Mode Filter Row -->
+      <nav aria-label="Practice category" class="w-full -mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto no-scrollbar md:flex md:justify-center">
+        <div class="flex items-center gap-2 md:gap-2.5 flex-nowrap w-max py-0.5">
+          <button data-category="everyday" aria-pressed="true" type="button" class="filter-pill inline-flex items-center gap-1.5 md:gap-2 bg-surface text-on-surface border-[1.5px] border-border-strong rounded-full px-3 md:px-3.5 py-1 md:py-1.5 whitespace-nowrap shrink-0 transition-colors duration-state-change">
+            <span class="pill-dot w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[14px] md:text-[15px]" aria-hidden="true">article</span>
+            <span class="font-label text-label-md">Everyday Text</span>
+          </button>
+
+          <button data-category="code" aria-pressed="false" type="button" class="filter-pill inline-flex items-center gap-1.5 md:gap-2 bg-surface text-on-surface-muted border border-border-subtle rounded-full px-3 md:px-3.5 py-1 md:py-1.5 whitespace-nowrap shrink-0 hover:border-border-strong hover:text-on-surface transition-colors duration-state-change">
+            <span class="pill-dot w-2 h-2 rounded-full bg-primary shrink-0 hidden" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[14px] md:text-[15px]" aria-hidden="true">code</span>
+            <span class="font-label text-label-md">Code Snippets</span>
+          </button>
+
+          <button data-category="numbers" aria-pressed="false" type="button" class="filter-pill inline-flex items-center gap-1.5 md:gap-2 bg-surface text-on-surface-muted border border-border-subtle rounded-full px-3 md:px-3.5 py-1 md:py-1.5 whitespace-nowrap shrink-0 hover:border-border-strong hover:text-on-surface transition-colors duration-state-change">
+            <span class="pill-dot w-2 h-2 rounded-full bg-primary shrink-0 hidden" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[14px] md:text-[15px]" aria-hidden="true">tag</span>
+            <span class="font-label text-label-md">Numbers &amp; Symbols</span>
+          </button>
+
+          <button data-category="sprint30" aria-pressed="false" type="button" class="filter-pill inline-flex items-center gap-1.5 md:gap-2 bg-surface text-on-surface-muted border border-border-subtle rounded-full px-3 md:px-3.5 py-1 md:py-1.5 whitespace-nowrap shrink-0 hover:border-border-strong hover:text-on-surface transition-colors duration-state-change">
+            <span class="pill-dot w-2 h-2 rounded-full bg-primary shrink-0 hidden" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[14px] md:text-[15px]" aria-hidden="true">timer</span>
+            <span class="font-label text-label-md">30s Sprint</span>
+          </button>
+
+          <button data-category="test60" aria-pressed="false" type="button" class="filter-pill inline-flex items-center gap-1.5 md:gap-2 bg-surface text-on-surface-muted border border-border-subtle rounded-full px-3 md:px-3.5 py-1 md:py-1.5 whitespace-nowrap shrink-0 hover:border-border-strong hover:text-on-surface transition-colors duration-state-change">
+            <span class="pill-dot w-2 h-2 rounded-full bg-primary shrink-0 hidden" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[14px] md:text-[15px]" aria-hidden="true">speed</span>
+            <span class="font-label text-label-md">60s Test</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Private Room Banner (shown only in Private Room mode) -->
+      <div id="private-room-banner" class="hidden bg-surface border-[1.5px] border-primary rounded-md px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">group</span>
+          <p id="private-room-text" class="font-body text-body-sm text-on-surface">
+            Share your room link so friends race on this exact passage.
+          </p>
+        </div>
+        <button id="copy-room-inline-btn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-primary text-on-primary border-[1.5px] border-border-strong rounded px-3 py-1.5 text-label-md font-label shrink-0">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">link</span>
+          <span id="copy-room-inline-label">Copy Room Link</span>
+        </button>
+      </div>
+
+      <!-- 3. Live Competition Progress Panel -->
+      <section aria-label="Live global competition progress" class="bg-surface border-[1.5px] border-border-strong rounded-md px-3.5 md:px-5 py-2.5 md:py-4">
+        <div class="hidden md:flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 bg-primary inline-block" aria-hidden="true"></span>
+            <span id="progress-panel-title" class="font-label text-label-md text-on-surface uppercase tracking-wider">Live Global Match</span>
+          </div>
+          <span id="streak-badge" class="inline-flex items-center gap-1.5 bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full border border-success">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="streak-badge-text" class="font-label text-label-sm">Ready to type</span>
+          </span>
+        </div>
+
+        <div id="progress-rows" class="grid grid-cols-1 gap-1.5 md:gap-2.5">
+          <!-- Player 1: You -->
+          <div class="grid grid-cols-[84px_1fr_62px] md:grid-cols-[104px_1fr_76px] items-center gap-2 md:gap-3">
+            <span class="font-mono text-mono-sm text-primary font-bold truncate">You</span>
+            <div id="you-track" class="h-2.5 md:h-3.5 bg-canvas border-[1.5px] border-border-strong rounded-none p-0 flex items-center transition-colors duration-state-change">
+              <div id="you-bar" class="h-full pixel-bar-you transition-[width] duration-state-change" style="width: 0%;"></div>
+            </div>
+            <span id="you-wpm-bar" class="font-mono text-mono-sm text-on-surface text-right tabular-nums">0 WPM</span>
+          </div>
+
+          <!-- Dynamic Opponent Rows -->
+          <div id="opponent-rows" class="grid grid-cols-1 gap-1.5 md:gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 4. Main Typing Workspace -->
+      <section aria-label="Typing workspace" class="bg-surface border-[1.5px] border-border-strong rounded-md p-4 md:p-8 shadow-[4px_4px_0px_#0D0D0D] flex flex-col gap-4 md:gap-6">
+
+        <!-- Live Stats Bar -->
+        <div class="flex items-center justify-between border-b border-border-subtle pb-2.5 md:pb-4">
+          <div class="flex items-baseline gap-1.5 md:gap-2">
+            <span id="hero-wpm" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">0</span>
+            <span class="font-label text-label-sm md:text-label-md text-on-surface-muted uppercase tracking-wider">WPM</span>
+          </div>
+
+          <div class="flex items-center gap-3 md:gap-6">
+            <div class="hidden sm:flex items-center gap-2">
+              <span class="font-label text-label-sm text-on-surface-muted uppercase whitespace-nowrap">Progress</span>
+              <span id="stat-progress" class="font-mono text-mono-stat text-primary tabular-nums">0%</span>
+            </div>
+            <div class="flex items-center gap-1.5 md:gap-2">
+              <span class="hidden md:inline font-label text-label-sm text-on-surface-muted uppercase whitespace-nowrap">Accuracy</span>
+              <span id="stat-acc" class="font-mono text-mono-sm md:text-mono-stat text-on-surface tabular-nums">100%</span>
+            </div>
+            <div class="flex items-center gap-1.5 md:gap-2">
+              <span class="hidden md:inline font-label text-label-sm text-on-surface-muted uppercase whitespace-nowrap">Timer</span>
+              <span id="stat-timer" class="font-mono text-mono-sm md:text-mono-stat text-primary md:text-on-surface tabular-nums">0:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Indicator Tag (Daily / Weak Keys / Room Challenge) -->
+        <div id="round-context-pill" class="hidden items-center justify-between bg-canvas border border-border-strong rounded px-3 py-1.5">
+          <span id="round-context-text" class="font-mono text-mono-sm text-on-surface"></span>
+          <button id="exit-special-btn" type="button" class="font-label text-label-sm text-primary underline">Reset</button>
+        </div>
+
+        <!-- Passage Area -->
+        <div id="passage-display" role="region" aria-label="Text to type" class="font-typing text-typing-mobile md:text-typing-desktop text-on-surface select-none tracking-normal text-pretty cursor-text min-h-[110px] md:min-h-[140px]"></div>
+
+        <!-- Inline Round Complete Results Card (hidden until finished) -->
+        <div id="results-panel" class="hidden bg-canvas border-[1.5px] border-border-strong rounded-md p-4 md:p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+            <div>
+              <p id="result-placement" class="font-label text-label-sm uppercase tracking-wider text-primary">Round Complete</p>
+              <h3 id="result-headline" class="font-headline text-headline-md text-on-surface">Solid run</h3>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="text-right">
+                <span class="block font-label text-label-sm text-on-surface-muted">Final WPM</span>
+                <span id="result-wpm" class="font-mono text-mono-stat text-primary tabular-nums">0</span>
+              </div>
+              <div class="text-right">
+                <span class="block font-label text-label-sm text-on-surface-muted">Accuracy</span>
+                <span id="result-acc" class="font-mono text-mono-stat text-on-surface tabular-nums">100%</span>
+              </div>
+              <div class="text-right">
+                <span class="block font-label text-label-sm text-on-surface-muted">Fixed</span>
+                <span id="result-fixed" class="font-mono text-mono-stat text-success tabular-nums">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weakest keys + Practice CTA -->
+          <div id="weak-keys-row" class="hidden flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-label text-label-sm text-on-surface-muted">Most mistyped keys:</span>
+              <div id="weak-keys-badges" class="flex items-center gap-1.5"></div>
+            </div>
+            <button id="practice-weak-btn" type="button" class="inline-flex items-center gap-1 bg-surface text-on-surface border-[1.5px] border-border-strong rounded px-3 py-1 font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">target</span>
+              <span>Practice weak keys</span>
+            </button>
+          </div>
+
+          <!-- Save Score to Leaderboard -->
+          <form id="save-score-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <label for="player-name-input" class="sr-only">Enter nickname for leaderboard</label>
+            <input id="player-name-input" type="text" maxlength="16" placeholder="Nickname for leaderboard (e.g. FastHands)" class="flex-1 bg-surface text-on-surface font-mono text-mono-sm px-3 py-2 rounded border-[1.5px] border-border-strong focus:outline-none focus:border-primary" />
+            <button type="submit" id="save-score-btn" class="inline-flex items-center justify-center gap-1.5 bg-on-surface text-surface border-[1.5px] border-border-strong rounded px-4 py-2 font-label text-label-md hover:bg-primary transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">leaderboard</span>
+              <span>Post Score</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Typing Input Bar + New Round CTA -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 md:gap-3 pt-1">
+          <div class="flex-1 relative">
+            <label for="typing-input" class="sr-only">Type the passage here</label>
+            <input
+              id="typing-input"
+              type="text"
+              value=""
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Start typing to begin..."
+              class="w-full bg-canvas text-on-surface font-typing text-typing-mobile px-3.5 md:px-4 py-2.5 md:py-3 rounded border-[1.5px] border-primary ring-2 ring-primary/20 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-colors duration-state-change"
+            />
+          </div>
+
+          <button id="new-round-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary border-[1.5px] border-border-strong rounded px-5 md:px-6 py-2.5 md:py-3 shadow-[4px_4px_0px_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_#0D0D0D] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span class="font-label text-label-lg">New Round</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Three Subtle Feature Badges -->
+      <div class="flex flex-wrap items-center justify-center gap-x-4 md:gap-x-6 gap-y-2 py-1">
+        <div class="inline-flex items-center gap-1.5 md:gap-2 text-on-surface-muted">
+          <span class="material-symbols-outlined text-[14px] md:text-[16px] text-primary" aria-hidden="true">bolt</span>
+          <span class="font-label text-label-sm md:font-body md:text-body-sm">No sign-up required</span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 md:gap-2 text-on-surface-muted">
+          <span class="material-symbols-outlined text-[14px] md:text-[16px] text-primary" aria-hidden="true">public</span>
+          <span class="font-label text-label-sm md:font-body md:text-body-sm">Global live progress</span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 md:gap-2 text-on-surface-muted">
+          <span class="material-symbols-outlined text-[14px] md:text-[16px] text-primary" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-sm md:font-body md:text-body-sm">Instant typo feedback</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- 5. Crisp Square Pixelated Dither Transition (Repeats cleanly at any width) -->
+    <div class="w-full overflow-hidden leading-none bg-canvas" aria-hidden="true">
+      <svg class="w-full h-12 md:h-16 block" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="pixel-dither" width="320" height="64" patternUnits="userSpaceOnUse">
+            <!-- Row 1 -->
+            <rect x="32" y="0" width="16" height="16" fill="#0038FF" />
+            <rect x="112" y="0" width="16" height="16" fill="#0D0D0D" />
+            <rect x="208" y="0" width="16" height="16" fill="#0038FF" />
+            <rect x="272" y="0" width="16" height="16" fill="#0D0D0D" />
+            <!-- Row 2 -->
+            <rect x="0" y="16" width="16" height="16" fill="#0D0D0D" />
+            <rect x="48" y="16" width="16" height="16" fill="#0D0D0D" />
+            <rect x="80" y="16" width="16" height="16" fill="#0038FF" />
+            <rect x="144" y="16" width="16" height="16" fill="#0D0D0D" />
+            <rect x="176" y="16" width="16" height="16" fill="#0038FF" />
+            <rect x="240" y="16" width="16" height="16" fill="#0D0D0D" />
+            <rect x="288" y="16" width="16" height="16" fill="#0038FF" />
+            <!-- Row 3 -->
+            <rect x="0" y="32" width="320" height="16" fill="#0D0D0D" />
+            <rect x="16" y="32" width="16" height="16" fill="#FFFFFF" />
+            <rect x="64" y="32" width="16" height="16" fill="#0038FF" />
+            <rect x="128" y="32" width="16" height="16" fill="#FFFFFF" />
+            <rect x="192" y="32" width="16" height="16" fill="#0038FF" />
+            <rect x="256" y="32" width="16" height="16" fill="#FFFFFF" />
+            <rect x="304" y="32" width="16" height="16" fill="#0038FF" />
+            <!-- Row 4 -->
+            <rect x="0" y="48" width="320" height="16" fill="#0D0D0D" />
+            <rect x="96" y="48" width="16" height="16" fill="#0038FF" />
+            <rect x="224" y="48" width="16" height="16" fill="#0038FF" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#pixel-dither)" />
+      </svg>
+    </div>
+
+    <!-- Dark Black Bottom Section -->
+    <section aria-label="Global leaderboard and room sharing" class="w-full bg-surface-dark text-on-surface-dark pt-8 md:pt-10 pb-6 md:pb-8">
+      <div class="max-w-5xl mx-auto px-4 md:px-6 flex flex-col gap-6 md:gap-8">
+
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface-dark">Today's Fastest Hands</h2>
+          <span class="font-mono text-mono-sm text-on-surface-dark-muted">Updated live &bull; UTC</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 md:gap-8 items-start">
+          <!-- Global Leaderboard Table -->
+          <div class="w-full overflow-x-auto border border-on-surface-dark/20 rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-on-surface-dark/20">
+                  <th scope="col" class="py-2.5 md:py-3 px-3 md:px-4 font-label text-label-sm md:text-label-md text-on-surface-dark-muted">Rank</th>
+                  <th scope="col" class="py-2.5 md:py-3 px-3 md:px-4 font-label text-label-sm md:text-label-md text-on-surface-dark-muted">Player</th>
+                  <th scope="col" class="py-2.5 md:py-3 px-3 md:px-4 text-right font-label text-label-sm md:text-label-md text-on-surface-dark-muted">WPM</th>
+                  <th scope="col" class="py-2.5 md:py-3 px-3 md:px-4 text-right font-label text-label-sm md:text-label-md text-on-surface-dark-muted">Acc</th>
+                  <th scope="col" class="py-2.5 md:py-3 px-3 md:px-4 font-label text-label-sm md:text-label-md text-on-surface-dark-muted">Mode</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body" class="divide-y divide-on-surface-dark/15"></tbody>
+            </table>
+          </div>
+
+          <!-- Electric Blue Callout Card: Share Room Link -->
+          <article class="bg-primary text-on-primary border-[1.5px] border-surface rounded-md p-5 md:p-6 shadow-[4px_4px_0px_#FFFFFF] flex flex-col gap-3 md:gap-4">
+            <header class="flex flex-col gap-1.5">
+              <h3 class="font-headline text-headline-md text-on-primary">Challenge Friends</h3>
+              <p class="font-body text-body-sm text-on-primary/90">
+                Spin up an instant private room with this exact passage and race head-to-head.
+              </p>
+            </header>
+            <footer>
+              <button id="share-room-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-surface text-on-surface border-[1.5px] border-border-strong rounded px-4 py-2 md:py-2.5 shadow-[3px_3px_0px_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+                <span id="share-room-label" class="font-label text-label-lg">Share Room Link</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Subtle Credit Footer (Replace YOUR_X_HANDLE with your X username) -->
+        <footer class="pt-4 md:pt-6 border-t border-on-surface-dark/10 flex justify-center md:justify-end">
+          <a href="https://x.com/YOUR_X_HANDLE" target="_blank" rel="noopener noreferrer" class="font-label text-[10px] md:text-[11px] text-on-surface-dark-muted/60 hover:text-on-surface-dark transition-colors">
+            built by Annaelechukwu
+          </a>
+        </footer>
+
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const PASSAGES = {
+        everyday: [
+          "Good design is invisible until you type at full speed across a quiet morning desk where every single keystroke lands with crisp mechanical precision.",
+          "Most people think speed comes from rushing, yet calm hands and steady breathing almost always beat frantic fingers before the final line arrives.",
+          "A clear screen removes every excuse to stop; read two words ahead of your cursor, trust your thumbs on the spacebar, and let rhythm carry the sentence.",
+          "Small habits compound faster than talent alone. Five minutes of focused typing every afternoon quietly turns clumsy pauses into effortless muscle memory.",
+          "When electricity goes out in the middle of a sprint, the only thing still humming is the keyboard in front of you and the glow of a laptop battery."
+        ],
+        code: [
+          "const race = await match.join({ room: 'global', strict: true }); return race.startTimer(30);",
+          "function calcWpm(chars, sec) { return sec > 0 ? Math.round((chars / 5) / (sec / 60)) : 0; }",
+          "const scores = players.filter(p => p.acc >= 95).sort((a, b) => b.wpm - a.wpm).slice(0, 5);",
+          "export default async function handler(req, res) { const { id } = req.query; return res.status(200).json({ ok: true, id }); }",
+          "for (let i = 0; i < words.length; i++) { if (typed[i] !== words[i]) errors.push(words[i]); }"
+        ],
+        numbers: [
+          "Order #4092 shipped 18.5kg at 09:45 UTC; verify checksum [99.4%] before closing batch #12.",
+          "Invoice #8831 totaled $1,420.75 across 14 items (tax: 7.5%, discount: -12%) due on 2026-12-19.",
+          "Server node 192.168.10.44 hit 98.6% uptime over 365 days with 0.04ms latency & 4,096 active sockets.",
+          "Flight BA-075 departs Gate B14 at 22:15 with 248 passengers, 39.2 tons of cargo, and +01:00 offset."
+        ],
+        sprint30: [
+          "Fast fingers win tight sprints when rhythm stays steady and every mistake is corrected in a single heartbeat without losing focus on the line ahead. Keep your shoulders relaxed, watch the next word early, and stay locked onto the cursor until the final second ticks down to zero. Clean accuracy always pushes your net speed higher than reckless bursts ever could.",
+          "Every keyboard has a natural tempo waiting to be found. Tap lightly instead of hammering the switches, recover smoothly when a letter turns red, and ride the green streak all the way through the countdown. Momentum builds word by word until the whole sentence flows without conscious effort."
+        ],
+        test60: [
+          "Precision beats raw speed over sixty seconds; keep your eyes two words ahead of the electric blue cursor and let muscle memory carry the sentence across the screen. Whenever a typo flashes red, pause for a split second, tap backspace cleanly, and lock back into a steady pace. Great typists do not panic when they slip because one calm fix costs far less than a chain of rushed errors. By the halfway mark your breathing settles, your hands find an even cadence, and every clean word stacks onto your score until the minute expires.",
+          "Building useful tools starts with removing clutter until only the core action remains. Open the page, place your fingers on the home row, and start typing immediately without forms, popups, or distractions getting in the way. Over a full minute you can feel which letters slow you down and which combinations glide effortlessly. Track those weak keys, drill them right away, and watch your baseline climb week after week."
+        ]
+      };
+
+      const CATEGORY_LABELS = {
+        everyday: 'Everyday Text',
+        code: 'Code Snippets',
+        numbers: 'Numbers & Symbols',
+        sprint30: '30s Sprint',
+        test60: '60s Test',
+        daily: 'Daily Challenge',
+        weak: 'Weak Keys Drill'
+      };
+
+      const OPPONENT_ROSTER = [
+        { name: 'Kofi_Dev', baseWpm: 78 },
+        { name: 'Guest_402', baseWpm: 64 },
+        { name: 'Mira99', baseWpm: 56 },
+        { name: 'Tunde_JS', baseWpm: 72 },
+        { name: 'Sora_Type', baseWpm: 84 },
+        { name: 'Elena_V', baseWpm: 69 },
+        { name: 'Chidi_K', baseWpm: 61 },
+        { name: 'Nadia_R', baseWpm: 75 }
+      ];
+
+      const DEFAULT_LEADERS = [
+        { name: 'Kofi_Dev', wpm: 112, acc: 99, mode: '60s Test' },
+        { name: 'Sora_Type', wpm: 104, acc: 98, mode: 'Code Snippets' },
+        { name: 'Elena_V', wpm: 96, acc: 99, mode: 'Everyday Text' },
+        { name: 'Guest_402', wpm: 88, acc: 97, mode: '30s Sprint' }
+      ];
+
+      // DOM elements
+      const input = document.getElementById('typing-input');
+      const passageEl = document.getElementById('passage-display');
+      const heroWpm = document.getElementById('hero-wpm');
+      const statProgress = document.getElementById('stat-progress');
+      const statAcc = document.getElementById('stat-acc');
+      const statTimer = document.getElementById('stat-timer');
+      const youWpmBar = document.getElementById('you-wpm-bar');
+      const youBar = document.getElementById('you-bar');
+      const youTrack = document.getElementById('you-track');
+      const opponentRowsEl = document.getElementById('opponent-rows');
+      const progressPanelTitle = document.getElementById('progress-panel-title');
+      const streakBadge = document.getElementById('streak-badge');
+      const streakBadgeText = document.getElementById('streak-badge-text');
+      const privateBanner = document.getElementById('private-room-banner');
+      const privateBannerText = document.getElementById('private-room-text');
+      const roundContextPill = document.getElementById('round-context-pill');
+      const roundContextText = document.getElementById('round-context-text');
+      const resultsPanel = document.getElementById('results-panel');
+      const resultPlacement = document.getElementById('result-placement');
+      const resultHeadline = document.getElementById('result-headline');
+      const resultWpm = document.getElementById('result-wpm');
+      const resultAcc = document.getElementById('result-acc');
+      const resultFixed = document.getElementById('result-fixed');
+      const weakKeysRow = document.getElementById('weak-keys-row');
+      const weakKeysBadges = document.getElementById('weak-keys-badges');
+      const leaderboardBody = document.getElementById('leaderboard-body');
+      const saveScoreForm = document.getElementById('save-score-form');
+      const playerNameInput = document.getElementById('player-name-input');
+      const saveScoreBtn = document.getElementById('save-score-btn');
+
+      // State
+      let activeMode = 'global'; // 'global' | 'solo' | 'private'
+      let activeCategory = 'everyday';
+      let currentPassageIndex = 0;
+      let currentWords = [];
+      let wordIndex = 0;
+      let correctedWordIndices = new Set();
+      let justCorrectedIndex = -1;
+      let hadErrorOnCurrentWord = false;
+      let prevTypedLen = 0;
+
+      let started = false;
+      let finished = false;
+      let startTime = 0;
+      let timerInterval = null;
+      let tickInterval = null;
+      let timeLimitSec = 0; // 0 = passage completion, 30 or 60 = timed
+
+      let totalKeystrokes = 0;
+      let correctKeystrokes = 0;
+      let correctCharsCompleted = 0;
+      let fixedWordsCount = 0;
+      let mistypedKeys = {};
+      let lastFinalWpm = 0;
+      let lastFinalAcc = 100;
+
+      let soundOn = true;
+      let audioCtx = null;
+      let opponents = [];
+      let roomChallenger = null;
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Synthesized mechanical key sounds via Web Audio API
+      function playTone(type) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          if (type === 'click') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.025);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.03);
+          } else if (type === 'error') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(150, now);
+            osc.frequency.exponentialRampToValueAtTime(95, now + 0.07);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.08);
+          } else if (type === 'fix') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(660, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.06);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.07);
+          } else if (type === 'finish') {
+            [523.25, 659.25, 783.99].forEach((freq, i) => {
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.type = 'sine';
+              o.frequency.setValueAtTime(freq, now + i * 0.08);
+              g.gain.setValueAtTime(0.07, now + i * 0.08);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+              o.connect(g);
+              g.connect(audioCtx.destination);
+              o.start(now + i * 0.08);
+              o.stop(now + i * 0.08 + 0.24);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mins = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+      }
+
+      function getDailyPassage() {
+        const now = new Date();
+        const daySeed = now.getUTCFullYear() * 1000 + (now.getUTCMonth() + 1) * 40 + now.getUTCDate();
+        const pool = [...PASSAGES.everyday, ...PASSAGES.numbers];
+        return pool[daySeed % pool.length];
+      }
+
+      function buildWeakKeysPassage(keys) {
+        const wordsPool = PASSAGES.everyday.join(' ').replace(/[^a-zA-Z\s]/g, '').toLowerCase().split(/\s+/);
+        const unique = [...new Set(wordsPool)].filter(w => w.length >= 3);
+        const matching = unique.filter(w => keys.some(k => w.includes(k.toLowerCase())));
+        const source = matching.length >= 8 ? matching : unique;
+        const picked = [];
+        for (let i = 0; i < 24; i++) {
+          picked.push(source[Math.floor(Math.random() * source.length)]);
+        }
+        return picked.join(' ');
+      }
+
+      function setupOpponents() {
+        opponents = [];
+        if (activeMode === 'solo') {
+          opponentRowsEl.innerHTML = '';
+          progressPanelTitle.textContent = 'Solo Practice Progress';
+          return;
+        }
+
+        if (activeMode === 'private') {
+          progressPanelTitle.textContent = 'Private Room Match';
+          if (roomChallenger) {
+            opponents = [{
+              name: roomChallenger.name,
+              targetWpm: roomChallenger.wpm,
+              currentWpm: 0,
+              progress: 0,
+              phase: Math.random() * Math.PI * 2,
+              finished: false
+            }];
+          } else {
+            opponentRowsEl.innerHTML = `<p class="font-mono text-mono-sm text-on-surface-muted pt-1">Waiting for friend — copy the room link above or type now to set a ghost time to beat.</p>`;
+            return;
+          }
+        } else {
+          progressPanelTitle.textContent = 'Live Global Match';
+          const shuffled = [...OPPONENT_ROSTER].sort(() => Math.random() - 0.5).slice(0, 3);
+          opponents = shuffled.map(opp => ({
+            name: opp.name,
+            targetWpm: opp.baseWpm + Math.floor(Math.random() * 14 - 7),
+            currentWpm: 0,
+            progress: 0,
+            phase: Math.random() * Math.PI * 2,
+            finished: false
+          }));
+        }
+
+        opponentRowsEl.innerHTML = opponents.map((opp, idx) => `
+          <div class="grid grid-cols-[84px_1fr_62px] md:grid-cols-[104px_1fr_76px] items-center gap-2 md:gap-3">
+            <span class="font-mono text-mono-sm text-on-surface truncate">${escapeHtml(opp.name)}</span>
+            <div class="h-2 md:h-3 bg-canvas border border-border-subtle rounded-none p-0 flex items-center">
+              <div id="opp-bar-${idx}" class="h-full pixel-bar-opp transition-[width] duration-state-change" style="width: 0%;"></div>
+            </div>
+            <span id="opp-wpm-${idx}" class="font-mono text-mono-sm text-on-surface-muted text-right tabular-nums">0 WPM</span>
+          </div>
+        `).join('');
+      }
+
+      function updateOpponents(elapsedSec) {
+        if (!opponents.length || elapsedSec <= 0) return;
+        const totalChars = currentWords.join(' ').length;
+
+        opponents.forEach((opp, idx) => {
+          if (opp.finished) return;
+          const wave = 1 + 0.12 * Math.sin(elapsedSec * 0.7 + opp.phase);
+          const liveWpm = Math.max(25, Math.round(opp.targetWpm * wave));
+          opp.currentWpm = liveWpm;
+
+          if (timeLimitSec > 0) {
+            opp.progress = Math.min(100, Math.round((elapsedSec / timeLimitSec) * 100 * (liveWpm / 75)));
+          } else {
+            const charsTyped = (opp.targetWpm * 5 / 60) * elapsedSec * (0.94 + 0.08 * Math.sin(elapsedSec + opp.phase));
+            opp.progress = Math.min(100, Math.round((charsTyped / totalChars) * 100));
+            if (opp.progress >= 100) opp.finished = true;
+          }
+
+          const barEl = document.getElementById(`opp-bar-${idx}`);
+          const wpmEl = document.getElementById(`opp-wpm-${idx}`);
+          if (barEl) barEl.style.width = `${opp.progress}%`;
+          if (wpmEl) wpmEl.textContent = `${opp.currentWpm} WPM`;
+        });
+      }
+
+      function getLiveWpm(elapsedSec) {
+        if (elapsedSec < 0.8) return 0;
+        const typed = input.value;
+        const target = currentWords[wordIndex] || '';
+        let partialCorrect = 0;
+        for (let i = 0; i < Math.min(typed.length, target.length); i++) {
+          if (typed[i] === target[i]) partialCorrect++;
+          else break;
+        }
+        const totalCorrect = correctCharsCompleted + partialCorrect;
+        return Math.max(0, Math.round((totalCorrect / 5) / (elapsedSec / 60)));
+      }
+
+      function getLiveAccuracy() {
+        if (totalKeystrokes === 0) return 100;
+        return Math.max(0, Math.min(100, Math.round((correctKeystrokes / totalKeystrokes) * 100)));
+      }
+
+      function renderPassage() {
+        const typed = input.value;
+        let currentHasError = false;
+
+        const html = currentWords.map((word, idx) => {
+          if (idx < wordIndex) {
+            const wasFixed = correctedWordIndices.has(idx);
+            const isJustFixed = idx === justCorrectedIndex;
+            const classes = wasFixed
+              ? `bg-success-container text-on-success-container px-1 rounded-sm border-b-2 border-success ${isJustFixed ? 'corrected-shine' : ''}`
+              : 'bg-success-container text-on-success-container px-1 rounded-sm';
+            return `<span class="${classes}">${escapeHtml(word)}</span>`;
+          }
+
+          if (idx === wordIndex && !finished) {
+            let inner = '';
+            for (let i = 0; i < typed.length; i++) {
+              const ch = typed[i];
+              if (i < word.length && ch === word[i]) {
+                inner += `<span class="text-on-success-container bg-success-container/70">${escapeHtml(word[i])}</span>`;
+              } else {
+                currentHasError = true;
+                inner += `<span class="bg-error-container text-on-error-container border-b-2 border-error px-0.5 rounded-sm">${escapeHtml(ch)}</span>`;
+              }
+            }
+            inner += `<span class="typing-cursor inline-block w-[2px] md:w-[2.5px] h-5 md:h-6 bg-primary align-middle ml-[1px]"></span>`;
+            if (typed.length < word.length) {
+              inner += `<span class="text-on-surface">${escapeHtml(word.slice(typed.length))}</span>`;
+            }
+            const underlineClass = currentHasError ? 'border-error' : (hadErrorOnCurrentWord && typed.length > 0 ? 'border-success' : 'border-primary');
+            return `<span class="inline-flex items-center border-b-2 ${underlineClass} pb-0.5">${inner}</span>`;
+          }
+
+          return `<span class="text-on-surface/85">${escapeHtml(word)}</span>`;
+        }).join(' ');
+
+        passageEl.innerHTML = html;
+
+        // Visual feedback on input & progress bar border
+        if (currentHasError) {
+          input.classList.remove('border-primary', 'ring-primary/20', 'border-success', 'ring-success/20');
+          input.classList.add('border-error', 'ring-error/25');
+          youTrack.classList.remove('border-success', 'border-border-strong');
+          youTrack.classList.add('border-error');
+          youBar.classList.remove('pixel-bar-you-green');
+          youBar.classList.add('pixel-bar-you');
+          streakBadge.className = 'inline-flex items-center gap-1.5 bg-error-container text-on-error-container px-2.5 py-0.5 rounded-full border border-error';
+          streakBadgeText.textContent = 'Typo — backspace to fix';
+        } else if (started && !finished) {
+          input.classList.remove('border-error', 'ring-error/25');
+          if (hadErrorOnCurrentWord && typed.length > 0) {
+            input.classList.remove('border-primary', 'ring-primary/20');
+            input.classList.add('border-success', 'ring-success/20');
+          } else {
+            input.classList.remove('border-success', 'ring-success/20');
+            input.classList.add('border-primary', 'ring-primary/20');
+          }
+          youTrack.classList.remove('border-error', 'border-border-strong');
+          youTrack.classList.add('border-success');
+          youBar.classList.remove('pixel-bar-you');
+          youBar.classList.add('pixel-bar-you-green');
+          streakBadge.className = 'inline-flex items-center gap-1.5 bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full border border-success';
+          streakBadgeText.textContent = 'Clean streak';
+        } else {
+          input.classList.remove('border-error', 'ring-error/25', 'border-success', 'ring-success/20');
+          input.classList.add('border-primary', 'ring-primary/20');
+          youTrack.classList.remove('border-error', 'border-success');
+          youTrack.classList.add('border-border-strong');
+          youBar.classList.remove('pixel-bar-you-green');
+          youBar.classList.add('pixel-bar-you');
+        }
+      }
+
+      function updateLiveStats() {
+        if (!started || finished) return;
+        const elapsedSec = (Date.now() - startTime) / 1000;
+        const wpm = getLiveWpm(elapsedSec);
+        const acc = getLiveAccuracy();
+
+        heroWpm.textContent = String(wpm);
+        youWpmBar.textContent = `${wpm} WPM`;
+        statAcc.textContent = `${acc}%`;
+
+        let pct = 0;
+        if (timeLimitSec > 0) {
+          const remaining = Math.max(0, timeLimitSec - elapsedSec);
+          statTimer.textContent = formatTime(Math.ceil(remaining));
+          pct = Math.min(100, Math.round((elapsedSec / timeLimitSec) * 100));
+          if (remaining <= 0) {
+            finishRound();
+            return;
+          }
+        } else {
+          statTimer.textContent = formatTime(elapsedSec);
+          pct = Math.min(100, Math.round((wordIndex / currentWords.length) * 100));
+        }
+
+        statProgress.textContent = `${pct}%`;
+        youBar.style.width = `${pct}%`;
+        updateOpponents(elapsedSec);
+      }
+
+      function startRoundIfNeeded() {
+        if (started || finished) return;
+        started = true;
+        startTime = Date.now();
+        timerInterval = setInterval(updateLiveStats, 150);
+      }
+
+      function finishRound() {
+        if (finished) return;
+        finished = true;
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+        const elapsedSec = Math.max(1, (Date.now() - startTime) / 1000);
+        const finalWpm = getLiveWpm(elapsedSec);
+        const finalAcc = getLiveAccuracy();
+        lastFinalWpm = finalWpm;
+        lastFinalAcc = finalAcc;
+
+        heroWpm.textContent = String(finalWpm);
+        youWpmBar.textContent = `${finalWpm} WPM`;
+        statAcc.textContent = `${finalAcc}%`;
+        statProgress.textContent = '100%';
+        youBar.style.width = '100%';
+        input.disabled = true;
+        input.placeholder = 'Round finished! Click New Round to play again.';
+        playTone('finish');
+
+        // Calculate placement against opponents
+        let placementLabel = 'Solo Practice Complete';
+        let headline = finalWpm >= 85 ? 'Blistering pace.' : finalWpm >= 60 ? 'Clean and steady.' : 'Good rhythm, keep going.';
+        if (activeMode !== 'solo' && opponents.length > 0) {
+          const aheadCount = opponents.filter(o => o.progress >= 100 && o.currentWpm > finalWpm).length;
+          const rank = aheadCount + 1;
+          const suffix = rank === 1 ? 'st' : rank === 2 ? 'nd' : rank === 3 ? 'rd' : 'th';
+          placementLabel = `Finished ${rank}${suffix} of ${opponents.length + 1}`;
+          if (rank === 1) headline = 'First across the line.';
+        }
+
+        resultPlacement.textContent = placementLabel;
+        resultHeadline.textContent = headline;
+        resultWpm.textContent = String(finalWpm);
+        resultAcc.textContent = `${finalAcc}%`;
+        resultFixed.textContent = String(fixedWordsCount);
+
+        // Weak keys summary
+        const sortedMistakes = Object.entries(mistypedKeys)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4);
+
+        if (sortedMistakes.length > 0) {
+          weakKeysRow.classList.remove('hidden');
+          weakKeysRow.classList.add('flex');
+          weakKeysBadges.innerHTML = sortedMistakes.map(([key, count]) => `
+            <span class="inline-flex items-center gap-1 bg-error-container text-on-error-container border border-error rounded px-2 py-0.5 font-mono text-mono-sm">
+              <span>${escapeHtml(key === ' ' ? 'SPACE' : key)}</span>
+              <span class="text-[11px] opacity-75">&times;${count}</span>
+            </span>
+          `).join('');
+        } else {
+          weakKeysRow.classList.add('hidden');
+          weakKeysRow.classList.remove('flex');
+        }
+
+        saveScoreBtn.disabled = false;
+        saveScoreBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">leaderboard</span><span>Post Score</span>';
+        resultsPanel.classList.remove('hidden');
+        renderPassage();
+      }
+
+      function resetRound(options = {}) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+        const cat = options.category || activeCategory;
+        activeCategory = cat;
+
+        let passageText = '';
+        timeLimitSec = 0;
+
+        if (options.customPassage) {
+          passageText = options.customPassage;
+          roundContextPill.classList.remove('hidden');
+          roundContextPill.classList.add('flex');
+          roundContextText.textContent = options.contextLabel || 'Custom Practice';
+        } else if (cat === 'daily') {
+          passageText = getDailyPassage();
+          roundContextPill.classList.remove('hidden');
+          roundContextPill.classList.add('flex');
+          const today = new Date().toISOString().slice(0, 10);
+          roundContextText.textContent = `Daily Challenge • ${today} UTC`;
+        } else {
+          roundContextPill.classList.add('hidden');
+          roundContextPill.classList.remove('flex');
+          const list = PASSAGES[cat] || PASSAGES.everyday;
+          if (typeof options.passageIndex === 'number' && list[options.passageIndex]) {
+            currentPassageIndex = options.passageIndex;
+          } else {
+            let nextIdx = Math.floor(Math.random() * list.length);
+            if (list.length > 1 && nextIdx === currentPassageIndex) {
+              nextIdx = (nextIdx + 1) % list.length;
+            }
+            currentPassageIndex = nextIdx;
+          }
+          passageText = list[currentPassageIndex];
+          if (cat === 'sprint30') timeLimitSec = 30;
+          if (cat === 'test60') timeLimitSec = 60;
+        }
+
+        currentWords = passageText.split(/\s+/);
+        wordIndex = 0;
+        correctedWordIndices = new Set();
+        justCorrectedIndex = -1;
+        hadErrorOnCurrentWord = false;
+        prevTypedLen = 0;
+
+        started = false;
+        finished = false;
+        startTime = 0;
+        totalKeystrokes = 0;
+        correctKeystrokes = 0;
+        correctCharsCompleted = 0;
+        fixedWordsCount = 0;
+        mistypedKeys = {};
+
+        input.disabled = false;
+        input.value = '';
+        input.placeholder = 'Start typing to begin...';
+
+        heroWpm.textContent = '0';
+        youWpmBar.textContent = '0 WPM';
+        statProgress.textContent = '0%';
+        statAcc.textContent = '100%';
+        statTimer.textContent = timeLimitSec > 0 ? formatTime(timeLimitSec) : '0:00';
+        youBar.style.width = '0%';
+        streakBadge.className = 'inline-flex items-center gap-1.5 bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full border border-success';
+        streakBadgeText.textContent = 'Ready to type';
+        resultsPanel.classList.add('hidden');
+
+        setupOpponents();
+        renderPassage();
+        if (!options.skipFocus) input.focus();
+      }
+
+      // Typing input handler
+      input.addEventListener('input', () => {
+        if (finished) return;
+        const val = input.value;
+        const targetWord = currentWords[wordIndex];
+        if (!targetWord) return;
+
+        if (!started && val.length > 0) {
+          startRoundIfNeeded();
+        }
+
+        const isAddingChar = val.length > prevTypedLen;
+        prevTypedLen = val.length;
+
+        // Check word completion on Space
+        if (val.endsWith(' ')) {
+          const attempt = val.slice(0, -1);
+          if (attempt === targetWord) {
+            totalKeystrokes++;
+            correctKeystrokes++;
+            correctCharsCompleted += targetWord.length + 1;
+
+            if (hadErrorOnCurrentWord) {
+              correctedWordIndices.add(wordIndex);
+              justCorrectedIndex = wordIndex;
+              fixedWordsCount++;
+              playTone('fix');
+            } else {
+              justCorrectedIndex = -1;
+              playTone('click');
+            }
+
+            wordIndex++;
+            hadErrorOnCurrentWord = false;
+            input.value = '';
+            prevTypedLen = 0;
+
+            // In timed mode, extend passage if they reach the end early
+            if (timeLimitSec > 0 && wordIndex >= currentWords.length - 5) {
+              const extra = (PASSAGES[activeCategory] || PASSAGES.everyday)[0].split(/\s+/);
+              currentWords = currentWords.concat(extra);
+            }
+
+            if (wordIndex >= currentWords.length) {
+              finishRound();
+              return;
+            }
+            updateLiveStats();
+            renderPassage();
+            return;
+          }
+        }
+
+        // Auto-finish on the final word of a passage without requiring trailing space
+        if (timeLimitSec === 0 && wordIndex === currentWords.length - 1 && val === targetWord) {
+          totalKeystrokes++;
+          correctKeystrokes++;
+          correctCharsCompleted += targetWord.length;
+          if (hadErrorOnCurrentWord) {
+            correctedWordIndices.add(wordIndex);
+            justCorrectedIndex = wordIndex;
+            fixedWordsCount++;
+          }
+          wordIndex++;
+          input.value = '';
+          prevTypedLen = 0;
+          finishRound();
+          return;
+        }
+
+        // Character-level accuracy and sound feedback
+        if (isAddingChar) {
+          totalKeystrokes++;
+          const charPos = val.length - 1;
+          const typedChar = val[charPos];
+          const expectedChar = targetWord[charPos];
+
+          if (expectedChar !== undefined && typedChar === expectedChar) {
+            correctKeystrokes++;
+            playTone('click');
+          } else {
+            hadErrorOnCurrentWord = true;
+            if (expectedChar) {
+              mistypedKeys[expectedChar] = (mistypedKeys[expectedChar] || 0) + 1;
+            }
+            playTone('error');
+          }
+        } else {
+          // User backspaced — if they cleared all errors, give a crisp positive sound
+          const isPrefixClean = targetWord.startsWith(val);
+          if (hadErrorOnCurrentWord && isPrefixClean && val.length > 0) {
+            playTone('fix');
+          }
+        }
+
+        updateLiveStats();
+        renderPassage();
+      });
+
+      // Click anywhere on passage to focus input
+      passageEl.addEventListener('click', () => {
+        if (!finished) input.focus();
+      });
+
+      // Mode Tabs
+      function setActiveMode(mode) {
+        activeMode = mode;
+        document.querySelectorAll('.mode-tab').forEach(t => {
+          const selected = t.dataset.mode === mode;
+          t.setAttribute('aria-selected', String(selected));
+          t.tabIndex = selected ? 0 : -1;
+          if (selected) {
+            t.classList.add('bg-on-surface', 'text-surface');
+            t.classList.remove('text-on-surface-muted');
+          } else {
+            t.classList.remove('bg-on-surface', 'text-surface');
+            t.classList.add('text-on-surface-muted');
+          }
+        });
+
+        if (mode === 'private') {
+          privateBanner.classList.remove('hidden');
+          privateBanner.classList.add('flex');
+        } else {
+          privateBanner.classList.add('hidden');
+          privateBanner.classList.remove('flex');
+          roomChallenger = null;
+        }
+
+        resetRound({ category: activeCategory });
+      }
+
+      document.querySelectorAll('.mode-tab').forEach(tab => {
+        tab.addEventListener('click', () => setActiveMode(tab.dataset.mode));
+      });
+
+      // Category Filter Pills
+      function setActivePill(cat) {
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          const isMatch = p.dataset.category === cat;
+          p.setAttribute('aria-pressed', String(isMatch));
+          const dot = p.querySelector('.pill-dot');
+          if (isMatch) {
+            p.classList.add('border-[1.5px]', 'border-border-strong', 'text-on-surface');
+            p.classList.remove('border', 'border-border-subtle', 'text-on-surface-muted');
+            if (dot) dot.classList.remove('hidden');
+          } else {
+            p.classList.remove('border-[1.5px]', 'border-border-strong', 'text-on-surface');
+            p.classList.add('border', 'border-border-subtle', 'text-on-surface-muted');
+            if (dot) dot.classList.add('hidden');
+          }
+        });
+      }
+
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const cat = pill.dataset.category;
+          setActivePill(cat);
+          resetRound({ category: cat });
+        });
+      });
+
+      // Sound Toggle
+      const soundBtn = document.getElementById('sound-toggle-btn');
+      const soundIcon = document.getElementById('sound-icon');
+      soundBtn.addEventListener('click', () => {
+        soundOn = !soundOn;
+        soundBtn.setAttribute('aria-pressed', String(soundOn));
+        soundIcon.textContent = soundOn ? 'volume_up' : 'volume_off';
+        if (soundOn) playTone('click');
+      });
+
+      // New Round & Daily Challenge
+      document.getElementById('new-round-btn').addEventListener('click', () => {
+        resetRound({ category: activeCategory === 'weak' ? 'everyday' : activeCategory });
+      });
+
+      document.getElementById('daily-challenge-btn').addEventListener('click', () => {
+        setActivePill('');
+        resetRound({ category: 'daily' });
+      });
+
+      document.getElementById('exit-special-btn').addEventListener('click', () => {
+        setActivePill('everyday');
+        resetRound({ category: 'everyday' });
+      });
+
+      // Practice Weak Keys Button
+      document.getElementById('practice-weak-btn').addEventListener('click', () => {
+        const keys = Object.entries(mistypedKeys)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4)
+          .map(([k]) => k);
+        if (!keys.length) return;
+        const drillText = buildWeakKeysPassage(keys);
+        resetRound({
+          category: 'weak',
+          customPassage: drillText,
+          contextLabel: `Weak Keys Drill: ${keys.join(', ').toUpperCase()}`
+        });
+      });
+
+      // Shareable Room Link (encodes category, passage index & optional ghost WPM)
+      function buildRoomLink() {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('room', '1');
+        url.searchParams.set('cat', activeCategory === 'weak' ? 'everyday' : activeCategory);
+        url.searchParams.set('p', String(currentPassageIndex));
+        if (lastFinalWpm > 0) {
+          const nick = (playerNameInput.value || 'Friend').trim().slice(0, 14);
+          url.searchParams.set('host', nick);
+          url.searchParams.set('wpm', String(lastFinalWpm));
+        }
+        return url.toString();
+      }
+
+      async function copyRoomLink(labelEl, defaultText) {
+        const link = buildRoomLink();
+        try {
+          await navigator.clipboard.writeText(link);
+          labelEl.textContent = 'Room Link Copied!';
+        } catch (e) {
+          prompt('Copy this private room link:', link);
+          labelEl.textContent = 'Link Ready!';
+        }
+        setTimeout(() => { labelEl.textContent = defaultText; }, 2000);
+      }
+
+      document.getElementById('share-room-btn').addEventListener('click', () => {
+        copyRoomLink(document.getElementById('share-room-label'), 'Share Room Link');
+      });
+
+      document.getElementById('copy-room-inline-btn').addEventListener('click', () => {
+        copyRoomLink(document.getElementById('copy-room-inline-label'), 'Copy Room Link');
+      });
+
+      // Leaderboard (localStorage merged with daily defaults)
+      function loadLeaderboard() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('keystroke_leaderboard_v1') || '[]');
+          const combined = [...DEFAULT_LEADERS, ...saved];
+          combined.sort((a, b) => b.wpm - a.wpm || b.acc - a.acc);
+          return combined.slice(0, 6);
+        } catch (e) {
+          return DEFAULT_LEADERS;
+        }
+      }
+
+      function renderLeaderboard() {
+        const list = loadLeaderboard();
+        leaderboardBody.innerHTML = list.map((row, idx) => {
+          const rank = `#0${idx + 1}`;
+          return `
+            <tr class="${row.isYou ? 'bg-primary/20' : ''}">
+              <td class="py-2.5 md:py-3 px-3 md:px-4 font-mono text-mono-sm text-on-surface-dark tabular-nums">${rank}</td>
+              <td class="py-2.5 md:py-3 px-3 md:px-4 font-body text-body-sm text-on-surface-dark">${escapeHtml(row.name)}</td>
+              <td class="py-2.5 md:py-3 px-3 md:px-4 text-right font-mono text-mono-sm text-on-surface-dark tabular-nums">${row.wpm}</td>
+              <td class="py-2.5 md:py-3 px-3 md:px-4 text-right font-mono text-mono-sm text-on-surface-dark tabular-nums">${row.acc}%</td>
+              <td class="py-2.5 md:py-3 px-3 md:px-4 font-label text-label-sm text-on-surface-dark-muted">${escapeHtml(row.mode)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      saveScoreForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = (playerNameInput.value || 'Guest').trim().slice(0, 16);
+        try {
+          const saved = JSON.parse(localStorage.getItem('keystroke_leaderboard_v1') || '[]');
+          saved.push({
+            name,
+            wpm: lastFinalWpm,
+            acc: lastFinalAcc,
+            mode: CATEGORY_LABELS[activeCategory] || 'Everyday Text',
+            isYou: true
+          });
+          localStorage.setItem('keystroke_leaderboard_v1', JSON.stringify(saved.slice(-20)));
+        } catch (err) {}
+        renderLeaderboard();
+        saveScoreBtn.disabled = true;
+        saveScoreBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span><span>Posted!</span>';
+      });
+
+      // Boot: Check if opened via Private Room share link
+      function init() {
+        renderLeaderboard();
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('room') === '1') {
+          const cat = params.get('cat') || 'everyday';
+          const pIdx = parseInt(params.get('p') || '0', 10);
+          const host = params.get('host');
+          const hostWpm = parseInt(params.get('wpm') || '0', 10);
+
+          if (host && hostWpm > 0) {
+            roomChallenger = { name: host, wpm: hostWpm };
+            privateBannerText.textContent = `Racing against ${host}'s ${hostWpm} WPM ghost on this exact passage.`;
+          }
+          setActivePill(cat);
+          activeCategory = cat;
+          setActiveMode('private');
+          resetRound({ category: cat, passageIndex: isNaN(pIdx) ? 0 : pIdx, skipFocus: true });
+        } else {
+          resetRound({ category: 'everyday', skipFocus: true });
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

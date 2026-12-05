@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Keystroke - Global Typing Practice &amp; Competition</title>
   <meta name="description" content="Practice typing and race live pixelated progress bars on Keystroke. Free, no sign-up required, with code snippets, timed sprints, daily challenges, and shareable private rooms." />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('keystroke_theme_v1') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     tailwind.config = {
@@ -14,25 +23,23 @@
           colors: {
             'primary': '#0038FF',
             'on-primary': '#FFFFFF',
-            'canvas': '#F9FAFB',
-            'surface': '#FFFFFF',
-            'on-surface': '#0D0D0D',
-            'on-surface-muted': '#6B7280',
-            'surface-dark': '#0D0D0D',
+            'canvas': 'rgb(var(--color-canvas) / <alpha-value>)',
+            'surface': 'rgb(var(--color-surface) / <alpha-value>)',
+            'on-surface': 'rgb(var(--color-on-surface) / <alpha-value>)',
+            'on-surface-muted': 'rgb(var(--color-on-surface-muted) / <alpha-value>)',
+            'surface-dark': 'rgb(var(--color-surface-dark) / <alpha-value>)',
             'on-surface-dark': '#FFFFFF',
             'on-surface-dark-muted': '#9CA3AF',
-            'border-strong': '#0D0D0D',
-            'border-subtle': '#E5E7EB',
-            'opponent-track': '#E5E7EB',
-            'opponent-bar': '#374151',
-            'success': '#16A34A',
+            'border-strong': 'rgb(var(--color-border-strong) / <alpha-value>)',
+            'border-subtle': 'rgb(var(--color-border-subtle) / <alpha-value>)',
+            'success': 'rgb(var(--color-success) / <alpha-value>)',
             'on-success': '#0D0D0D',
-            'success-container': '#DCFCE7',
-            'on-success-container': '#14532D',
-            'error': '#DC2626',
+            'success-container': 'rgb(var(--color-success-container) / <alpha-value>)',
+            'on-success-container': 'rgb(var(--color-on-success-container) / <alpha-value>)',
+            'error': 'rgb(var(--color-error) / <alpha-value>)',
             'on-error': '#FFFFFF',
-            'error-container': '#FEE2E2',
-            'on-error-container': '#991B1B',
+            'error-container': 'rgb(var(--color-error-container) / <alpha-value>)',
+            'on-error-container': 'rgb(var(--color-on-error-container) / <alpha-value>)',
           },
           borderRadius: {
             'none': '0px',
@@ -81,6 +88,57 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <style>
+    :root {
+      --color-canvas: 249 250 251;
+      --color-surface: 255 255 255;
+      --color-on-surface: 13 13 13;
+      --color-on-surface-muted: 107 114 128;
+      --color-surface-dark: 13 13 13;
+      --color-border-strong: 13 13 13;
+      --color-border-subtle: 229 231 235;
+      --color-success: 22 163 74;
+      --color-success-container: 220 252 231;
+      --color-on-success-container: 20 83 45;
+      --color-error: 220 38 38;
+      --color-error-container: 254 226 226;
+      --color-on-error-container: 153 27 27;
+      --shadow-hard: #0D0D0D;
+      --dither-dark: #0D0D0D;
+      --dither-light: #FFFFFF;
+    }
+
+    html.dark {
+      --color-canvas: 13 13 13;
+      --color-surface: 22 22 26;
+      --color-on-surface: 249 250 251;
+      --color-on-surface-muted: 156 163 175;
+      --color-surface-dark: 5 5 7;
+      --color-border-strong: 249 250 251;
+      --color-border-subtle: 46 46 54;
+      --color-success: 34 197 94;
+      --color-success-container: 5 46 22;
+      --color-on-success-container: 134 239 172;
+      --color-error: 239 68 68;
+      --color-error-container: 69 10 10;
+      --color-on-error-container: 252 165 165;
+      --shadow-hard: #FFFFFF;
+      --dither-dark: #050507;
+      --dither-light: #27272F;
+    }
+
+    .shadow-hard-4 {
+      box-shadow: 4px 4px 0px var(--shadow-hard);
+    }
+    .shadow-hard-3 {
+      box-shadow: 3px 3px 0px var(--shadow-hard);
+    }
+    .hover\:shadow-hard-3:hover {
+      box-shadow: 3px 3px 0px var(--shadow-hard);
+    }
+    .active\:shadow-hard-none:active {
+      box-shadow: none;
+    }
+
     .material-symbols-outlined {
       display: inline-block;
       width: 1em;
@@ -95,26 +153,47 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     .pixel-bar-you {
       background-image: repeating-linear-gradient(90deg, #0038FF 0px, #0038FF 6px, transparent 6px, transparent 8px);
+    }
+    html.dark .pixel-bar-you {
+      background-image: repeating-linear-gradient(90deg, #3B82F6 0px, #3B82F6 6px, transparent 6px, transparent 8px);
     }
     .pixel-bar-you-green {
       background-image: repeating-linear-gradient(90deg, #16A34A 0px, #16A34A 6px, transparent 6px, transparent 8px);
     }
+    html.dark .pixel-bar-you-green {
+      background-image: repeating-linear-gradient(90deg, #22C55E 0px, #22C55E 6px, transparent 6px, transparent 8px);
+    }
     .pixel-bar-opp {
       background-image: repeating-linear-gradient(90deg, #374151 0px, #374151 6px, transparent 6px, transparent 8px);
     }
+    html.dark .pixel-bar-opp {
+      background-image: repeating-linear-gradient(90deg, #9CA3AF 0px, #9CA3AF 6px, transparent 6px, transparent 8px);
+    }
+
     @media (min-width: 768px) {
       .pixel-bar-you {
         background-image: repeating-linear-gradient(90deg, #0038FF 0px, #0038FF 8px, transparent 8px, transparent 10px);
       }
+      html.dark .pixel-bar-you {
+        background-image: repeating-linear-gradient(90deg, #3B82F6 0px, #3B82F6 8px, transparent 8px, transparent 10px);
+      }
       .pixel-bar-you-green {
         background-image: repeating-linear-gradient(90deg, #16A34A 0px, #16A34A 8px, transparent 8px, transparent 10px);
+      }
+      html.dark .pixel-bar-you-green {
+        background-image: repeating-linear-gradient(90deg, #22C55E 0px, #22C55E 8px, transparent 8px, transparent 10px);
       }
       .pixel-bar-opp {
         background-image: repeating-linear-gradient(90deg, #374151 0px, #374151 8px, transparent 8px, transparent 10px);
       }
+      html.dark .pixel-bar-opp {
+        background-image: repeating-linear-gradient(90deg, #9CA3AF 0px, #9CA3AF 8px, transparent 8px, transparent 10px);
+      }
     }
+
     @keyframes blinkCursor {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
@@ -122,19 +201,20 @@
     .typing-cursor {
       animation: blinkCursor 1s infinite;
     }
+
     @keyframes greenShine {
-      0% { background-color: #16A34A; color: #FFFFFF; }
-      100% { background-color: #DCFCE7; color: #14532D; }
+      0% { background-color: rgb(var(--color-success)); color: #FFFFFF; }
+      100% { background-color: rgb(var(--color-success-container)); color: rgb(var(--color-on-success-container)); }
     }
     .corrected-shine {
       animation: greenShine 450ms ease-out forwards;
     }
   </style>
 </head>
-<body id="top" class="bg-canvas text-on-surface font-body antialiased">
+<body id="top" class="bg-canvas text-on-surface font-body antialiased transition-colors duration-150">
 
   <!-- Entry Name Gate Modal -->
-  <div id="entry-modal" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/80 p-4">
+  <div id="entry-modal" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
     <div class="w-full max-w-md bg-surface border-[1.5px] border-border-strong rounded-md p-6 md:p-7 shadow-[6px_6px_0px_#0038FF] flex flex-col gap-5">
       <div class="flex items-center justify-between">
         <div class="inline-flex items-center gap-2">
@@ -177,7 +257,7 @@
         <div class="flex flex-col gap-1.5">
           <div class="flex items-center justify-between">
             <label for="entry-country-select" class="font-label text-label-md text-on-surface">Your Location</label>
-            <span id="location-status-text" class="font-mono text-[11px] text-primary">Detecting location...</span>
+            <span id="location-status-text" class="font-mono text-[11px] text-primary dark:text-[#60A5FA]">Detecting location...</span>
           </div>
           <select
             id="entry-country-select"
@@ -206,7 +286,7 @@
         <button
           id="entry-submit-btn"
           type="submit"
-          class="w-full inline-flex items-center justify-center gap-2 bg-primary text-on-primary border-[1.5px] border-border-strong rounded px-5 py-3 shadow-[4px_4px_0px_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_#0D0D0D] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform duration-state-change mt-1"
+          class="w-full inline-flex items-center justify-center gap-2 bg-primary text-on-primary border-[1.5px] border-border-strong rounded px-5 py-3 shadow-hard-4 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-hard-3 active:translate-x-[3px] active:translate-y-[3px] active:shadow-hard-none transition-transform duration-state-change mt-1"
         >
           <span id="entry-submit-label" class="font-label text-label-lg">Enter Challenge</span>
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
@@ -215,10 +295,10 @@
     </div>
   </div>
 
-  <div class="min-h-screen flex flex-col bg-canvas">
+  <div class="min-h-screen flex flex-col bg-canvas transition-colors duration-150">
 
     <!-- 1. Responsive Minimal Top Bar -->
-    <header class="w-full bg-surface border-b-[1.5px] border-border-strong sticky top-0 z-30">
+    <header class="w-full bg-surface border-b-[1.5px] border-border-strong sticky top-0 z-30 transition-colors duration-150">
       <div class="max-w-5xl mx-auto px-4 md:px-6 py-2.5 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-4">
         <div class="flex items-center justify-between gap-2 md:contents">
           <!-- Brand -->
@@ -229,13 +309,19 @@
             <span class="font-title text-title-md text-on-surface tracking-tight">Keystroke</span>
           </a>
 
-          <!-- Right Controls: Player Badge + Sound Toggle + Daily Challenge -->
+          <!-- Right Controls: Player Badge + Theme Toggle + Sound Toggle + Daily Challenge -->
           <div class="flex items-center gap-1.5 md:gap-2 shrink-0 md:order-3">
-            <button id="player-profile-btn" type="button" title="Change display name or country" class="h-8 md:h-9 inline-flex items-center gap-1.5 bg-canvas text-on-surface border-[1.5px] border-border-strong rounded px-2.5 hover:bg-surface active:translate-y-[1px] transition-colors max-w-[130px] sm:max-w-[170px]">
+            <button id="player-profile-btn" type="button" title="Change display name or country" class="h-8 md:h-9 inline-flex items-center gap-1.5 bg-canvas text-on-surface border-[1.5px] border-border-strong rounded px-2 sm:px-2.5 hover:bg-surface active:translate-y-[1px] transition-colors max-w-[96px] sm:max-w-[160px]">
               <span id="header-player-flag" class="text-[14px] leading-none shrink-0" aria-hidden="true">&#127757;</span>
               <span id="header-player-name" class="font-mono text-mono-sm truncate">Player</span>
             </button>
 
+            <!-- Light / Dark Mode Toggle -->
+            <button id="theme-toggle-btn" type="button" aria-label="Switch to dark mode" title="Toggle light or dark mode" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 bg-surface text-on-surface border-[1.5px] border-border-strong rounded hover:bg-canvas active:translate-y-[1px] transition-colors duration-state-change">
+              <span id="theme-icon" class="material-symbols-outlined text-[16px] md:text-[18px]" aria-hidden="true">dark_mode</span>
+            </button>
+
+            <!-- Sound Toggle with Hover Tooltip -->
             <div class="relative group">
               <button id="sound-toggle-btn" type="button" aria-label="Toggle sound effects" aria-describedby="sound-tooltip" aria-pressed="true" class="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 bg-surface text-on-surface border-[1.5px] border-border-strong rounded hover:bg-canvas active:translate-y-[1px] transition-colors duration-state-change">
                 <span id="sound-icon" class="material-symbols-outlined text-[16px] md:text-[18px]" aria-hidden="true">volume_up</span>
@@ -280,25 +366,25 @@
         <nav aria-label="Practice category" class="w-full -mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto no-scrollbar md:flex md:justify-center">
           <div class="flex items-center gap-2 md:gap-2.5 flex-nowrap w-max py-0.5">
             <button data-category="everyday" aria-pressed="true" type="button" class="filter-pill inline-flex items-center gap-1.5 md:gap-2 bg-surface text-on-surface border-[1.5px] border-border-strong rounded-full px-3 md:px-3.5 py-1 md:py-1.5 whitespace-nowrap shrink-0 transition-colors duration-state-change">
-              <span class="pill-dot w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+              <span class="pill-dot w-2 h-2 rounded-full bg-primary dark:bg-[#60A5FA] shrink-0" aria-hidden="true"></span>
               <span class="material-symbols-outlined text-[14px] md:text-[15px]" aria-hidden="true">article</span>
               <span class="font-label text-label-md">Everyday Text</span>
             </button>
 
             <button data-category="code" aria-pressed="false" type="button" class="filter-pill inline-flex items-center gap-1.5 md:gap-2 bg-surface text-on-surface-muted border border-border-subtle rounded-full px-3 md:px-3.5 py-1 md:py-1.5 whitespace-nowrap shrink-0 hover:border-border-strong hover:text-on-surface transition-colors duration-state-change">
-              <span class="pill-dot w-2 h-2 rounded-full bg-primary shrink-0 hidden" aria-hidden="true"></span>
+              <span class="pill-dot w-2 h-2 rounded-full bg-primary dark:bg-[#60A5FA] shrink-0 hidden" aria-hidden="true"></span>
               <span class="material-symbols-outlined text-[14px] md:text-[15px]" aria-hidden="true">code</span>
               <span class="font-label text-label-md">Code Snippets</span>
             </button>
 
             <button data-category="numbers" aria-pressed="false" type="button" class="filter-pill inline-flex items-center gap-1.5 md:gap-2 bg-surface text-on-surface-muted border border-border-subtle rounded-full px-3 md:px-3.5 py-1 md:py-1.5 whitespace-nowrap shrink-0 hover:border-border-strong hover:text-on-surface transition-colors duration-state-change">
-              <span class="pill-dot w-2 h-2 rounded-full bg-primary shrink-0 hidden" aria-hidden="true"></span>
+              <span class="pill-dot w-2 h-2 rounded-full bg-primary dark:bg-[#60A5FA] shrink-0 hidden" aria-hidden="true"></span>
               <span class="material-symbols-outlined text-[14px] md:text-[15px]" aria-hidden="true">tag</span>
               <span class="font-label text-label-md">Numbers &amp; Symbols</span>
             </button>
 
             <button data-category="timed" aria-pressed="false" type="button" class="filter-pill inline-flex items-center gap-1.5 md:gap-2 bg-surface text-on-surface-muted border border-border-subtle rounded-full px-3 md:px-3.5 py-1 md:py-1.5 whitespace-nowrap shrink-0 hover:border-border-strong hover:text-on-surface transition-colors duration-state-change">
-              <span class="pill-dot w-2 h-2 rounded-full bg-primary shrink-0 hidden" aria-hidden="true"></span>
+              <span class="pill-dot w-2 h-2 rounded-full bg-primary dark:bg-[#60A5FA] shrink-0 hidden" aria-hidden="true"></span>
               <span class="material-symbols-outlined text-[14px] md:text-[15px]" aria-hidden="true">timer</span>
               <span id="timed-pill-label" class="font-label text-label-md">Timed Test</span>
             </button>
@@ -329,14 +415,14 @@
       <!-- Private Room Invite Card (shown when joining a shared room link) -->
       <section id="join-room-card" aria-label="Private room invitation" class="hidden bg-surface border-[1.5px] border-border-strong rounded-md p-4 md:p-5 shadow-[4px_4px_0px_#0038FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex flex-col gap-1">
-          <div class="inline-flex items-center gap-1.5 text-primary">
+          <div class="inline-flex items-center gap-1.5 text-primary dark:text-[#60A5FA]">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">meeting_room</span>
             <span class="font-label text-label-sm uppercase tracking-wider">Private Room Invite</span>
           </div>
           <h2 id="join-room-title" class="font-headline text-headline-md text-on-surface">Ready to join this match?</h2>
           <p id="join-room-subtitle" class="font-body text-body-sm text-on-surface-muted">Click Join Room to start the countdown on this exact passage.</p>
         </div>
-        <button id="join-room-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary border-[1.5px] border-border-strong rounded px-5 py-2.5 shadow-[3px_3px_0px_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform shrink-0">
+        <button id="join-room-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary border-[1.5px] border-border-strong rounded px-5 py-2.5 shadow-hard-3 active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-none transition-transform shrink-0">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
           <span id="join-room-btn-label" class="font-label text-label-lg">Join Room</span>
         </button>
@@ -345,7 +431,7 @@
       <!-- Private Room Host Banner -->
       <div id="private-room-banner" class="hidden bg-surface border-[1.5px] border-primary rounded-md px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">group</span>
+          <span class="material-symbols-outlined text-[18px] text-primary dark:text-[#60A5FA]" aria-hidden="true">group</span>
           <p id="private-room-text" class="font-body text-body-sm text-on-surface">
             Copy this room link so friends can join automatically and race this exact passage.
           </p>
@@ -357,10 +443,10 @@
       </div>
 
       <!-- 3. Live Competition Progress Panel -->
-      <section aria-label="Live global competition progress" class="bg-surface border-[1.5px] border-border-strong rounded-md px-3.5 md:px-5 py-2.5 md:py-4">
+      <section aria-label="Live global competition progress" class="bg-surface border-[1.5px] border-border-strong rounded-md px-3.5 md:px-5 py-2.5 md:py-4 transition-colors duration-150">
         <div class="hidden md:flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 bg-primary inline-block" aria-hidden="true"></span>
+            <span class="w-2 h-2 bg-primary dark:bg-[#60A5FA] inline-block" aria-hidden="true"></span>
             <span id="progress-panel-title" class="font-label text-label-md text-on-surface uppercase tracking-wider">Live Global Match</span>
           </div>
           <span id="streak-badge" class="inline-flex items-center gap-1.5 bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full border border-success">
@@ -372,7 +458,7 @@
         <div id="progress-rows" class="grid grid-cols-1 gap-1.5 md:gap-2.5">
           <!-- Player 1: Current User -->
           <div class="grid grid-cols-[104px_1fr_62px] md:grid-cols-[140px_1fr_76px] items-center gap-2 md:gap-3">
-            <span id="you-label" class="font-mono text-mono-sm text-primary font-bold truncate">&#127757; You</span>
+            <span id="you-label" class="font-mono text-mono-sm text-primary dark:text-[#60A5FA] font-bold truncate">&#127757; You</span>
             <div id="you-track" class="h-2.5 md:h-3.5 bg-canvas border-[1.5px] border-border-strong rounded-none p-0 flex items-center transition-colors duration-state-change">
               <div id="you-bar" class="h-full pixel-bar-you transition-[width] duration-state-change" style="width: 0%;"></div>
             </div>
@@ -385,7 +471,7 @@
       </section>
 
       <!-- 4. Main Typing Workspace -->
-      <section aria-label="Typing workspace" class="bg-surface border-[1.5px] border-border-strong rounded-md p-4 md:p-8 shadow-[4px_4px_0px_#0D0D0D] flex flex-col gap-4 md:gap-6">
+      <section aria-label="Typing workspace" class="bg-surface border-[1.5px] border-border-strong rounded-md p-4 md:p-8 shadow-hard-4 flex flex-col gap-4 md:gap-6 transition-colors duration-150">
 
         <!-- Live Stats Bar -->
         <div class="flex items-center justify-between border-b border-border-subtle pb-2.5 md:pb-4">
@@ -397,7 +483,7 @@
           <div class="flex items-center gap-3 md:gap-6">
             <div class="hidden sm:flex items-center gap-2">
               <span class="font-label text-label-sm text-on-surface-muted uppercase whitespace-nowrap">Progress</span>
-              <span id="stat-progress" class="font-mono text-mono-stat text-primary tabular-nums">0%</span>
+              <span id="stat-progress" class="font-mono text-mono-stat text-primary dark:text-[#60A5FA] tabular-nums">0%</span>
             </div>
             <div class="flex items-center gap-1.5 md:gap-2">
               <span class="hidden md:inline font-label text-label-sm text-on-surface-muted uppercase whitespace-nowrap">Accuracy</span>
@@ -405,7 +491,7 @@
             </div>
             <div class="flex items-center gap-1.5 md:gap-2">
               <span class="hidden md:inline font-label text-label-sm text-on-surface-muted uppercase whitespace-nowrap">Timer</span>
-              <span id="stat-timer" class="font-mono text-mono-sm md:text-mono-stat text-primary md:text-on-surface tabular-nums">0:00</span>
+              <span id="stat-timer" class="font-mono text-mono-sm md:text-mono-stat text-primary dark:text-[#60A5FA] md:text-on-surface md:dark:text-on-surface tabular-nums">0:00</span>
             </div>
           </div>
         </div>
@@ -413,7 +499,7 @@
         <!-- Mode Indicator Tag -->
         <div id="round-context-pill" class="hidden items-center justify-between bg-canvas border border-border-strong rounded px-3 py-1.5">
           <span id="round-context-text" class="font-mono text-mono-sm text-on-surface"></span>
-          <button id="exit-special-btn" type="button" class="font-label text-label-sm text-primary underline">Reset</button>
+          <button id="exit-special-btn" type="button" class="font-label text-label-sm text-primary dark:text-[#60A5FA] underline">Reset</button>
         </div>
 
         <!-- Passage Area -->
@@ -423,13 +509,13 @@
         <div id="results-panel" class="hidden bg-canvas border-[1.5px] border-border-strong rounded-md p-4 md:p-5 flex flex-col gap-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
             <div>
-              <p id="result-placement" class="font-label text-label-sm uppercase tracking-wider text-primary">Round Complete</p>
+              <p id="result-placement" class="font-label text-label-sm uppercase tracking-wider text-primary dark:text-[#60A5FA]">Round Complete</p>
               <h3 id="result-headline" class="font-headline text-headline-md text-on-surface">Solid run</h3>
             </div>
             <div class="flex items-center gap-4">
               <div class="text-right">
                 <span class="block font-label text-label-sm text-on-surface-muted">Final WPM</span>
-                <span id="result-wpm" class="font-mono text-mono-stat text-primary tabular-nums">0</span>
+                <span id="result-wpm" class="font-mono text-mono-stat text-primary dark:text-[#60A5FA] tabular-nums">0</span>
               </div>
               <div class="text-right">
                 <span class="block font-label text-label-sm text-on-surface-muted">Accuracy</span>
@@ -460,7 +546,7 @@
               <span class="material-symbols-outlined text-[15px] text-success" aria-hidden="true">check_circle</span>
               <span id="posted-score-msg" class="font-label text-label-sm">Score posted to leaderboard</span>
             </div>
-            <button id="edit-profile-inline-btn" type="button" class="font-label text-label-sm text-on-surface-muted hover:text-primary underline">
+            <button id="edit-profile-inline-btn" type="button" class="font-label text-label-sm text-on-surface-muted hover:text-primary dark:hover:text-[#60A5FA] underline">
               Edit name or flag
             </button>
           </div>
@@ -483,7 +569,7 @@
             />
           </div>
 
-          <button id="new-round-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary border-[1.5px] border-border-strong rounded px-5 md:px-6 py-2.5 md:py-3 shadow-[4px_4px_0px_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_#0D0D0D] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform duration-state-change shrink-0">
+          <button id="new-round-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary border-[1.5px] border-border-strong rounded px-5 md:px-6 py-2.5 md:py-3 shadow-hard-4 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-hard-3 active:translate-x-[3px] active:translate-y-[3px] active:shadow-hard-none transition-transform duration-state-change shrink-0">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
             <span class="font-label text-label-lg">New Round</span>
           </button>
@@ -493,15 +579,15 @@
       <!-- Three Subtle Feature Badges -->
       <div class="flex flex-wrap items-center justify-center gap-x-4 md:gap-x-6 gap-y-2 py-1">
         <div class="inline-flex items-center gap-1.5 md:gap-2 text-on-surface-muted">
-          <span class="material-symbols-outlined text-[14px] md:text-[16px] text-primary" aria-hidden="true">bolt</span>
+          <span class="material-symbols-outlined text-[14px] md:text-[16px] text-primary dark:text-[#60A5FA]" aria-hidden="true">bolt</span>
           <span class="font-label text-label-sm md:font-body md:text-body-sm">No account required</span>
         </div>
         <div class="inline-flex items-center gap-1.5 md:gap-2 text-on-surface-muted">
-          <span class="material-symbols-outlined text-[14px] md:text-[16px] text-primary" aria-hidden="true">public</span>
+          <span class="material-symbols-outlined text-[14px] md:text-[16px] text-primary dark:text-[#60A5FA]" aria-hidden="true">public</span>
           <span class="font-label text-label-sm md:font-body md:text-body-sm">Global live progress</span>
         </div>
         <div class="inline-flex items-center gap-1.5 md:gap-2 text-on-surface-muted">
-          <span class="material-symbols-outlined text-[14px] md:text-[16px] text-primary" aria-hidden="true">check_circle</span>
+          <span class="material-symbols-outlined text-[14px] md:text-[16px] text-primary dark:text-[#60A5FA]" aria-hidden="true">check_circle</span>
           <span class="font-label text-label-sm md:font-body md:text-body-sm">Instant typo feedback</span>
         </div>
       </div>
@@ -509,29 +595,29 @@
     </main>
 
     <!-- 5. Crisp Square Pixelated Dither Transition -->
-    <div class="w-full overflow-hidden leading-none bg-canvas" aria-hidden="true">
+    <div class="w-full overflow-hidden leading-none bg-canvas transition-colors duration-150" aria-hidden="true">
       <svg class="w-full h-12 md:h-16 block" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="pixel-dither" width="320" height="64" patternUnits="userSpaceOnUse">
             <rect x="32" y="0" width="16" height="16" fill="#0038FF" />
-            <rect x="112" y="0" width="16" height="16" fill="#0D0D0D" />
+            <rect x="112" y="0" width="16" height="16" style="fill: var(--dither-dark);" />
             <rect x="208" y="0" width="16" height="16" fill="#0038FF" />
-            <rect x="272" y="0" width="16" height="16" fill="#0D0D0D" />
-            <rect x="0" y="16" width="16" height="16" fill="#0D0D0D" />
-            <rect x="48" y="16" width="16" height="16" fill="#0D0D0D" />
+            <rect x="272" y="0" width="16" height="16" style="fill: var(--dither-dark);" />
+            <rect x="0" y="16" width="16" height="16" style="fill: var(--dither-dark);" />
+            <rect x="48" y="16" width="16" height="16" style="fill: var(--dither-dark);" />
             <rect x="80" y="16" width="16" height="16" fill="#0038FF" />
-            <rect x="144" y="16" width="16" height="16" fill="#0D0D0D" />
+            <rect x="144" y="16" width="16" height="16" style="fill: var(--dither-dark);" />
             <rect x="176" y="16" width="16" height="16" fill="#0038FF" />
-            <rect x="240" y="16" width="16" height="16" fill="#0D0D0D" />
+            <rect x="240" y="16" width="16" height="16" style="fill: var(--dither-dark);" />
             <rect x="288" y="16" width="16" height="16" fill="#0038FF" />
-            <rect x="0" y="32" width="320" height="16" fill="#0D0D0D" />
-            <rect x="16" y="32" width="16" height="16" fill="#FFFFFF" />
+            <rect x="0" y="32" width="320" height="16" style="fill: var(--dither-dark);" />
+            <rect x="16" y="32" width="16" height="16" style="fill: var(--dither-light);" />
             <rect x="64" y="32" width="16" height="16" fill="#0038FF" />
-            <rect x="128" y="32" width="16" height="16" fill="#FFFFFF" />
+            <rect x="128" y="32" width="16" height="16" style="fill: var(--dither-light);" />
             <rect x="192" y="32" width="16" height="16" fill="#0038FF" />
-            <rect x="256" y="32" width="16" height="16" fill="#FFFFFF" />
+            <rect x="256" y="32" width="16" height="16" style="fill: var(--dither-light);" />
             <rect x="304" y="32" width="16" height="16" fill="#0038FF" />
-            <rect x="0" y="48" width="320" height="16" fill="#0D0D0D" />
+            <rect x="0" y="48" width="320" height="16" style="fill: var(--dither-dark);" />
             <rect x="96" y="48" width="16" height="16" fill="#0038FF" />
             <rect x="224" y="48" width="16" height="16" fill="#0038FF" />
           </pattern>
@@ -541,7 +627,7 @@
     </div>
 
     <!-- Dark Black Bottom Section -->
-    <section aria-label="Global leaderboard and room sharing" class="w-full bg-surface-dark text-on-surface-dark pt-8 md:pt-10 pb-6 md:pb-8">
+    <section aria-label="Global leaderboard and room sharing" class="w-full bg-surface-dark text-on-surface-dark pt-8 md:pt-10 pb-6 md:pb-8 transition-colors duration-150">
       <div class="max-w-5xl mx-auto px-4 md:px-6 flex flex-col gap-6 md:gap-8">
 
         <div class="flex flex-wrap items-end justify-between gap-2">
@@ -551,10 +637,10 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 md:gap-8 items-start">
           <!-- Global Leaderboard Table -->
-          <div class="w-full overflow-x-auto border border-on-surface-dark/20 rounded-md">
+          <div class="w-full overflow-x-auto border border-white/20 rounded-md">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="border-b border-on-surface-dark/20">
+                <tr class="border-b border-white/20">
                   <th scope="col" class="py-2.5 md:py-3 px-3 md:px-4 font-label text-label-sm md:text-label-md text-on-surface-dark-muted">Rank</th>
                   <th scope="col" class="py-2.5 md:py-3 px-3 md:px-4 font-label text-label-sm md:text-label-md text-on-surface-dark-muted">Player</th>
                   <th scope="col" class="py-2.5 md:py-3 px-3 md:px-4 text-right font-label text-label-sm md:text-label-md text-on-surface-dark-muted">WPM</th>
@@ -562,12 +648,12 @@
                   <th scope="col" class="py-2.5 md:py-3 px-3 md:px-4 font-label text-label-sm md:text-label-md text-on-surface-dark-muted">Mode</th>
                 </tr>
               </thead>
-              <tbody id="leaderboard-body" class="divide-y divide-on-surface-dark/15"></tbody>
+              <tbody id="leaderboard-body" class="divide-y divide-white/15"></tbody>
             </table>
           </div>
 
           <!-- Electric Blue Callout Card: Share Room Link -->
-          <article class="bg-primary text-on-primary border-[1.5px] border-surface rounded-md p-5 md:p-6 shadow-[4px_4px_0px_#FFFFFF] flex flex-col gap-3 md:gap-4">
+          <article class="bg-primary text-on-primary border-[1.5px] border-white rounded-md p-5 md:p-6 shadow-[4px_4px_0px_#FFFFFF] flex flex-col gap-3 md:gap-4">
             <header class="flex flex-col gap-1.5">
               <h3 class="font-headline text-headline-md text-on-primary">Challenge Friends</h3>
               <p class="font-body text-body-sm text-on-primary/90">
@@ -575,7 +661,7 @@
               </p>
             </header>
             <footer>
-              <button id="share-room-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-surface text-on-surface border-[1.5px] border-border-strong rounded px-4 py-2 md:py-2.5 shadow-[3px_3px_0px_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform duration-state-change">
+              <button id="share-room-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-white text-[#0D0D0D] border-[1.5px] border-[#0D0D0D] rounded px-4 py-2 md:py-2.5 shadow-[3px_3px_0px_#0D0D0D] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform duration-state-change">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
                 <span id="share-room-label" class="font-label text-label-lg">Share Room Link</span>
               </button>
@@ -583,10 +669,10 @@
           </article>
         </div>
 
-        <!-- Subtle Credit Footer -->
-        <footer class="pt-4 md:pt-6 border-t border-on-surface-dark/10 flex justify-center md:justify-end">
+        <!-- Subtle Credit Footer (Replace YOUR_X_HANDLE with your X username) -->
+        <footer class="pt-4 md:pt-6 border-t border-white/10 flex justify-center md:justify-end">
           <span class="font-label text-[10px] md:text-[11px] text-on-surface-dark-muted/70">
-            built by <a href="https://x.com/ndukaanthonya" target="_blank" rel="noopener noreferrer" class="italic underline underline-offset-2 text-on-surface-dark-muted hover:text-on-surface-dark transition-colors">Annaelechukwu</a>
+            built by <a href="https://x.com/YOUR_X_HANDLE" target="_blank" rel="noopener noreferrer" class="italic underline underline-offset-2 text-on-surface-dark-muted hover:text-on-surface-dark transition-colors">Annaelechukwu</a>
           </span>
         </footer>
 
@@ -599,6 +685,7 @@
     (function () {
       const PROFILE_KEY = 'keystroke_player_profile_v1';
       const LEADERBOARD_KEY = 'keystroke_leaderboard_v2';
+      const THEME_KEY = 'keystroke_theme_v1';
 
       const PASSAGES = {
         everyday: [
@@ -701,6 +788,9 @@
       ];
 
       // DOM elements
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+
       const entryModal = document.getElementById('entry-modal');
       const entryForm = document.getElementById('entry-form');
       const entryNameInput = document.getElementById('entry-name-input');
@@ -749,6 +839,23 @@
       const postedScoreMsg = document.getElementById('posted-score-msg');
       const editProfileInlineBtn = document.getElementById('edit-profile-inline-btn');
       const leaderboardBody = document.getElementById('leaderboard-body');
+
+      // Theme handling
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+        themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        try {
+          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextIsDark = !document.documentElement.classList.contains('dark');
+        applyTheme(nextIsDark);
+        playTone('click');
+      });
 
       // Player profile state
       let playerProfile = {
@@ -838,7 +945,6 @@
       }
 
       async function detectUserCountry() {
-        // Immediate timezone guess while IP lookup runs
         let tzCode = '';
         try {
           const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -1194,11 +1300,11 @@
                 inner += `<span class="bg-error-container text-on-error-container border-b-2 border-error px-0.5 rounded-sm">${escapeHtml(ch)}</span>`;
               }
             }
-            inner += `<span class="typing-cursor inline-block w-[2px] md:w-[2.5px] h-5 md:h-6 bg-primary align-middle ml-[1px]"></span>`;
+            inner += `<span class="typing-cursor inline-block w-[2px] md:w-[2.5px] h-5 md:h-6 bg-primary dark:bg-[#60A5FA] align-middle ml-[1px]"></span>`;
             if (typed.length < word.length) {
               inner += `<span class="text-on-surface">${escapeHtml(word.slice(typed.length))}</span>`;
             }
-            const underlineClass = currentHasError ? 'border-error' : (hadErrorOnCurrentWord && typed.length > 0 ? 'border-success' : 'border-primary');
+            const underlineClass = currentHasError ? 'border-error' : (hadErrorOnCurrentWord && typed.length > 0 ? 'border-success' : 'border-primary dark:border-[#60A5FA]');
             return `<span class="inline-flex items-center border-b-2 ${underlineClass} pb-0.5">${inner}</span>`;
           }
 
@@ -1824,6 +1930,7 @@
 
       // Boot
       function init() {
+        applyTheme(document.documentElement.classList.contains('dark'));
         renderLeaderboard();
 
         const saved = loadSavedProfile();
